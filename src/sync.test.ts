@@ -136,4 +136,38 @@ describe('계정별 동기화', () => {
     await syncNow(down);
     expect(getCloud().status).toBe('error'); expect(snapshot()).toEqual({ list: [1] });
   });
+  it('다른 탭의 계정 전환 뒤 이전 인증을 새 저장 공간에서 사용하지 않습니다', async () => {
+    const server = fakeServer();
+    await connect(jwt('a'), server.f);
+    save('list', ['a']); await syncNow(server.f);
+    const count = server.calls.length;
+    selectOwner('b'); save('list', ['b-private']);
+    await syncNow(server.f);
+    expect(server.calls.length).toBe(count);
+    reloadAccount();
+    await syncNow(server.f);
+    expect(server.calls.length).toBe(count);
+    expect(server.get('a')?.value.data).toEqual({ list: ['a'] });
+  });
+  it('진행 중에 계정이 변경되면 늦게 도착한 원격 응답을 적용하지 않습니다', async () => {
+    const server = fakeServer();
+    await connect(jwt('a'), server.f);
+    save('list', ['a']); await syncNow(server.f);
+    let release!: (response: Response) => void;
+    const delayed = (() => new Promise<Response>(resolve => { release = resolve; })) as typeof fetch;
+    const task = syncNow(delayed);
+    selectOwner('b'); save('list', ['b']);
+    release(Response.json({ data: { version: 99, value: { data: { list: ['old-remote'] } } } }));
+    await task;
+    expect(snapshot()).toEqual({ list: ['b'] });
+    expect(server.get('a')?.value.data).toEqual({ list: ['a'] });
+  });
+  it('자동 재인증은 이전과 다른 계정을 활성화하지 않습니다', async () => {
+    const server = fakeServer();
+    await connect(jwt('a'), server.f);
+    await connect(jwt('b'), server.f, 'a');
+    expect(recordPrefix()).toBe(PREFIX + 'account:a:');
+    expect(server.get('b')).toBeUndefined();
+  });
+
 });

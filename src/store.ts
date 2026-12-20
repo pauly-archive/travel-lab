@@ -96,9 +96,12 @@ export function useStored<T>(key: string, fallback: T, isValid: (x: unknown) => 
     return () => { window.removeEventListener(REPLACED, reload); window.removeEventListener('storage', external); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+  const renderedScope = recordPrefix();
   const setValue = (next: SetStateAction<T>) => {
     const scope = recordPrefix();
+    if (scope !== renderedScope) return;
     setEntry((prev) => {
+      if (scope !== recordPrefix()) return prev;
       const value = prev.scope === scope ? prev.value : load(key, fallback, isValid);
       return { scope, value: typeof next === 'function' ? (next as (x: T) => T)(value) : next, dirty: true };
     });

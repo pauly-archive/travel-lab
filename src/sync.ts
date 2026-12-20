@@ -13,7 +13,7 @@
  * 3. 토큰이 만료되면 다시 연결 상태로 바뀌고, 버튼 한 번으로 다시 이어집니다.
  */
 import { useSyncExternalStore } from 'react';
-import { APP, OWNER_KEY, PREFIX, onLocalChange, replaceLocal, owner, recordPrefix, records, selectOwner } from './store';
+import { APP, OWNER_KEY, onLocalChange, replaceLocal, owner, recordPrefix, records, selectOwner } from './store';
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) || 'https://pauly-api.pauly1234.workers.dev';
 /** Music Lab 과 같은 공개 클라이언트 ID. 비밀값이 아닙니다 */
@@ -141,8 +141,11 @@ const OFF: CloudState = { enabled: false, email: '', name: '', lastRev: null, la
 
 function loadToken(): string | null {
   try {
-    const t = sessionStorage.getItem(TOKEN_KEY);
-    if (!t) return null;
+    const raw = sessionStorage.getItem(TOKEN_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as { token?: string; owner?: string } | null;
+    if (!saved?.token || !owner() || saved.owner !== owner()) return null;
+    const t = saved.token;
     const { exp } = readClaims(t);
     if (!exp || exp * 1000 < Date.now() + 30_000) {
       sessionStorage.removeItem(TOKEN_KEY);
@@ -155,7 +158,7 @@ function loadToken(): string | null {
 }
 function saveToken(t: string | null) {
   try {
-    if (t) sessionStorage.setItem(TOKEN_KEY, t);
+    if (t) sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ token: t, owner: owner() }));
     else sessionStorage.removeItem(TOKEN_KEY);
   } catch {
     // 저장소를 쓸 수 없는 환경에서는 메모리에만 둡니다
@@ -182,8 +185,10 @@ function loadState(): CloudState {
 }
 
 let state: CloudState = typeof localStorage === 'undefined' ? OFF : loadState();
+let stateOwner = typeof localStorage === 'undefined' ? null : owner();
 const listeners = new Set<() => void>();
 function set(patch: Partial<CloudState>) {
+  if (stateOwner !== owner()) return;
   state = { ...state, ...patch };
   const { enabled, email, name, lastRev, lastFingerprint, lastSyncedAt } = state;
   try {
@@ -207,6 +212,7 @@ export function useCloud(): CloudState {
 export const getCloud = () => state;
 
 function validToken(): string | null {
+  if (stateOwner !== owner()) return null;
   const t = loadToken();
   if (!t && state.enabled && state.status !== 'reconnect') set({ status: 'reconnect' });
   return t;
@@ -226,8 +232,8 @@ export const conflictBackup = () => localStorage.getItem(backupKey());
 async function syncOnce(fetcher: typeof fetch, choice?: 'local' | 'server') {
   const token = validToken();
   if (!token || !owner() || connecting) return;
-  const epoch = generation;
-  const active = () => generation === epoch;
+  const epoch = generation, currentOwner = owner();
+  const active = () => generation === epoch && currentOwner === owner();
   set({ status: 'syncing', error: '' });
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -285,7 +291,7 @@ export async function importGuest() {
 }
 
 /** 계정 ID 는 Google 토큰의 표시용 이메일 대신 인증된 /me 응답으로 확인합니다. */
-export async function connect(credential: string, fetcher: typeof fetch = fetch) {
+export async function connect(credential: string, fetcher: typeof fetch = fetch, expectedOwner?: string) {
   const epoch = ++generation;
   connecting = true;
   const { email, name } = readClaims(credential);
@@ -297,15 +303,17 @@ export async function connect(credential: string, fetcher: typeof fetch = fetch)
     const id = body.data?.userId;
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) throw new Error('계정 정보를 확인하지 못했습니다.');
     if (generation !== epoch) return;
-    const legacy = !owner() && state.enabled && state.email === email ? state : null;
+    if (expectedOwner && (id !== expectedOwner || owner() !== expectedOwner)) throw new Error('기존 계정과 일치하지 않습니다. 로그인 화면에서 계정을 선택해 주세요.');
+    const legacy = !owner() && stateOwner === null && state.enabled && state.email === email ? state : null;
     const legacyData = legacy ? guestRecords() : {};
     selectOwner(id);
+    stateOwner = id;
     const saved = loadState();
     // 이전 버전에서 같은 계정으로 연결했던 기록만 새 계정 저장 공간에 옮깁니다.
     if (legacy && Object.keys(snapshot()).length === 0) {
       replaceLocal(legacyData, LOCAL_ONLY);
-      for (const k of Object.keys(legacyData)) localStorage.removeItem(PREFIX + k);
-      localStorage.removeItem(PREFIX + CLOUD_KEY);
+      // 기존 비로그인 자료는 삭제하지 않습니다. 이전 버전의 연결 상태만 정리합니다.
+      localStorage.removeItem(recordPrefix(null) + CLOUD_KEY);
     }
     saveToken(credential);
     set({ ...(legacy && !saved.enabled ? legacy : saved), enabled: true, email, name, status: 'syncing', error: '' });
@@ -322,6 +330,7 @@ export function disconnect() {
   saveToken(null);
   window.google?.accounts?.id?.disableAutoSelect();
   selectOwner(null);
+  stateOwner = null;
   state = { ...OFF };
   listeners.forEach((l) => l());
 }
@@ -338,7 +347,7 @@ export async function withdraw(opts: { clearLocal?: boolean } = {}, fetcher: typ
     if (generation !== epoch || currentOwner !== owner()) throw new Error('계정이 변경되었습니다.');
     const res = await fetcher(`${API_BASE}/api/v1/me`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
     if (res.status !== 204) throw new Error('탈퇴하지 못했습니다. 잠시 뒤 다시 해 주세요.');
-    if (generation !== epoch) return;
+    if (generation !== epoch || currentOwner !== owner()) return;
     if (opts.clearLocal) { replaceLocal({}, LOCAL_ONLY); localStorage.removeItem(backupKey()); }
     localStorage.removeItem(recordPrefix() + CLOUD_KEY);
     disconnect();
@@ -348,10 +357,11 @@ export async function withdraw(opts: { clearLocal?: boolean } = {}, fetcher: typ
 let resumeTried = 0;
 /** 계정이 연결된 브라우저에서 토큰만 만료되었으면 Google 자동 로그인을 한 번 시도합니다. */
 export function resumeSession(now = Date.now()) {
-  if (!state.enabled || loadToken() || now - resumeTried < 10 * 60_000) return;
+  const expectedOwner = owner();
+  if (!expectedOwner || stateOwner !== expectedOwner || !state.enabled || loadToken() || now - resumeTried < 10 * 60_000) return;
   resumeTried = now;
   loadGsi().then((id) => {
-    id.initialize({ client_id: GOOGLE_CLIENT_ID, auto_select: true, callback: (r) => { if (r.credential) void connect(r.credential); } });
+    id.initialize({ client_id: GOOGLE_CLIENT_ID, auto_select: true, callback: (r) => { if (r.credential) void connect(r.credential, fetch, expectedOwner); } });
     id.prompt();
   }).catch(() => { /* 다시 연결 버튼으로 이어 갈 수 있습니다. */ });
 }
@@ -359,6 +369,8 @@ export function resumeSession(now = Date.now()) {
 /** 다른 탭에서 로그인하거나 로그아웃하면 이 탭의 계정 상태도 맞춥니다. */
 export function reloadAccount() {
   generation++;
+  stateOwner = owner();
+  if (!loadToken()) saveToken(null);
   state = loadState();
   listeners.forEach((l) => l());
 }
