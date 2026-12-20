@@ -22,6 +22,11 @@
 
 - 로그인 화면: Music Lab 과 같은 구성입니다. Google Identity Services 로 ID 토큰을 받아 pauly-api 의 `/api/v1/projects/travel-lab/records/data` 와 자동으로 맞춥니다. 토큰은 sessionStorage 에만 두고, 서버 버전과 마지막 기록 지문을 확인합니다(`planSync`). 테마와 연결 정보는 올리지 않습니다. 이메일 가입 양식은 서버 연결 전이라 입력 규칙 확인까지만 됩니다.
 
+- 활성 계정 ID 는 LocalStorage `travel-lab:active-owner` 에 둡니다(예전 sessionStorage 값은 자동으로 옮김). 기록은 `travel-lab:account:<id>:` 아래에 계정별로 두고, 비로그인 기록은 사용자가 가져오기를 눌렀을 때만 계정으로 복사합니다. 토큰이 만료되면 Google 자동 로그인(`resumeSession`)을 10분에 한 번까지 시도합니다.
+- 통합 테스트(`src/sync.test.ts`): 계정 전환 격리, 새 탭 재방문, 동시 최초 저장, 동시 수정 충돌, 로그아웃, 토큰 만료, 네트워크와 5xx 장애, 탈퇴를 테스트용 가짜 서버로 검증합니다. 실제 운영 데이터는 쓰지 않습니다.
+
+- 세계유산 목록: `public/data/places.json` (위키데이터 CC0, `scripts/fetch-places.mjs`). `routeDays` 가 가까운 순서로 날짜를 나눕니다. 이동 시간은 계산하지 않는다고 화면에 밝힙니다.
+
 계획 (아직 없음):
 
 - 이메일 계정 서버 연결.
