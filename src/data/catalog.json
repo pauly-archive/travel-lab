@@ -1,0 +1,220 @@
+[
+  {
+    "id": "tokyo",
+    "region": "동아시아",
+    "country": "일본",
+    "city": "도쿄",
+    "currency": "JPY",
+    "title": "도쿄 3일",
+    "source": "https://www.japan.travel/en/gc/itineraries/long-plan/",
+    "days": [
+      [
+        "아사쿠사 센소지",
+        "가미나리몬",
+        "스미다강 산책"
+      ],
+      [
+        "시부야 스크램블 교차로",
+        "긴자",
+        "신주쿠"
+      ],
+      [
+        "요코하마",
+        "가마쿠라 쓰루가오카 하치만구"
+      ]
+    ]
+  },
+  {
+    "id": "kansai",
+    "region": "동아시아",
+    "country": "일본",
+    "city": "교토, 나라, 오사카",
+    "currency": "JPY",
+    "title": "간사이 3일",
+    "source": "https://www.japan.travel/en/itineraries/the-kansai-trio-kyoto-nara-and-osaka/",
+    "days": [
+      [
+        "교토 기온",
+        "기요미즈데라"
+      ],
+      [
+        "나라 공원",
+        "도다이지"
+      ],
+      [
+        "오사카성",
+        "도톤보리",
+        "신세카이"
+      ]
+    ]
+  },
+  {
+    "id": "paris",
+    "region": "유럽",
+    "country": "프랑스",
+    "city": "파리",
+    "currency": "EUR",
+    "title": "파리 3일",
+    "source": "https://www.visitparisregion.com/en/inspiration/top-experiences/must-see-sites",
+    "days": [
+      [
+        "에펠탑",
+        "개선문",
+        "샹젤리제"
+      ],
+      [
+        "루브르 박물관",
+        "노트르담 대성당"
+      ],
+      [
+        "오르세 미술관",
+        "몽마르트르"
+      ]
+    ]
+  },
+  {
+    "id": "london",
+    "region": "유럽",
+    "country": "영국",
+    "city": "런던",
+    "currency": "GBP",
+    "title": "런던 3일",
+    "source": "https://www.visitlondon.com/things-to-do/best-things-to-do-in-london",
+    "days": [
+      [
+        "웨스트민스터 사원",
+        "빅벤",
+        "런던 아이"
+      ],
+      [
+        "대영박물관",
+        "코벤트 가든"
+      ],
+      [
+        "런던탑",
+        "타워 브리지"
+      ]
+    ]
+  },
+  {
+    "id": "singapore",
+    "region": "동남아시아",
+    "country": "싱가포르",
+    "city": "싱가포르",
+    "currency": "SGD",
+    "title": "싱가포르 3일",
+    "source": "https://www.visitsingapore.com/content/visitsingapore/en/travel-tips/travelling-to-singapore/itineraries/singapore-city-tour-guide/",
+    "days": [
+      [
+        "차이나타운",
+        "불아사",
+        "스리 마리암만 사원"
+      ],
+      [
+        "마리나 베이",
+        "가든스 바이 더 베이",
+        "머라이언 파크"
+      ],
+      [
+        "리틀 인디아",
+        "싱가포르강"
+      ]
+    ]
+  },
+  {
+    "id": "bangkok",
+    "region": "동남아시아",
+    "country": "태국",
+    "city": "방콕",
+    "currency": "THB",
+    "title": "방콕 3일",
+    "source": "https://www.tourismthailand.org/Destinations/Provinces/bangkok/219",
+    "days": [
+      [
+        "왕궁",
+        "왓 프라깨오",
+        "왓 포"
+      ],
+      [
+        "왓 아룬",
+        "왓 사켓"
+      ],
+      [
+        "왓 뜨라이밋",
+        "차이나타운"
+      ]
+    ]
+  },
+  {
+    "id": "hanoi",
+    "region": "동남아시아",
+    "country": "베트남",
+    "city": "하노이",
+    "currency": "VND",
+    "title": "하노이 3일",
+    "source": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "days": [
+      [
+        "호안끼엠 호수",
+        "응옥썬 사원",
+        "올드쿼터"
+      ],
+      [
+        "문묘",
+        "호찌민 묘소"
+      ],
+      [
+        "베트남 민족학 박물관",
+        "서호"
+      ]
+    ]
+  },
+  {
+    "id": "nyc",
+    "region": "아메리카",
+    "country": "미국",
+    "city": "뉴욕",
+    "currency": "USD",
+    "title": "뉴욕 3일",
+    "source": "https://www.iloveny.com/places-to-go/new-york-city/attractions/",
+    "days": [
+      [
+        "센트럴 파크",
+        "메트로폴리탄 미술관"
+      ],
+      [
+        "엠파이어 스테이트 빌딩",
+        "타임스 스퀘어"
+      ],
+      [
+        "브루클린 브리지",
+        "원 월드 전망대",
+        "스태튼아일랜드 페리"
+      ]
+    ]
+  },
+  {
+    "id": "mexico",
+    "region": "아메리카",
+    "country": "멕시코",
+    "city": "멕시코시티",
+    "currency": "MXN",
+    "title": "멕시코시티 3일",
+    "source": "https://mexicocity.cdmx.gob.mx/e/el-top-de-ciudad-de-mexico/?lang=en",
+    "days": [
+      [
+        "소칼로 광장",
+        "역사 지구"
+      ],
+      [
+        "차풀테펙 공원",
+        "차풀테펙 성",
+        "국립인류학박물관"
+      ],
+      [
+        "코요아칸",
+        "프리다 칼로 박물관"
+      ]
+    ]
+  }
+]

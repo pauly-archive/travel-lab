@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
+import { ExplorePage } from './ExplorePage';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
 import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink } from './ui';
 import { isTrip, KINDS, mapLink, totals, toHome, tripDays, won, type Kind, type Trip } from './trips';
 
 const NAV = [
-  { to: '/', label: '내 여행' },
+  { to: '/', label: '여행지 둘러보기' },
+  { to: '/trips', label: '내 여행' },
   { to: '/new', label: '새 여행' },
   { to: '/login', label: '로그인' },
   { to: '/about', label: '안내' },
@@ -24,14 +26,15 @@ export function App() {
   return (
     <Layout title="Travel Lab" nav={NAV}>
       <Routes>
-        <Route path="/" element={<TripList trips={trips} />} />
+        <Route path="/" element={<ExplorePage onSave={upsert} />} />
+        <Route path="/trips" element={<TripList trips={trips} />} />
         <Route path="/new" element={<TripForm onSave={upsert} />} />
         <Route path="/t/:id" element={<TripDetail trips={trips} onSave={upsert} remove={remove} />} />
         <Route path="/t/:id/edit" element={<EditRoute trips={trips} onSave={upsert} />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
-        <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">내 여행으로</TextLink></p>} />
+        <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/trips">내 여행으로</TextLink></p>} />
       </Routes>
     </Layout>
   );
@@ -43,7 +46,7 @@ function TripList({ trips }: { trips: Trip[] }) {
     <>
       <PageHeader
         title="내 여행"
-        desc="여행마다 날짜별 일정, 장소, 예산, 기록을 정리합니다. 자료는 이 브라우저에만 저장됩니다."
+        desc="여행마다 날짜별 일정, 장소, 예산, 기록을 정리합니다. 로그인하면 내 여행이 서버에 자동 저장됩니다."
         actions={
           <Link to="/new" className="btn btn-primary">
             새 여행
@@ -94,7 +97,7 @@ function EditRoute({ trips, onSave }: { trips: Trip[]; onSave: (t: Trip) => void
 function NotFound() {
   return (
     <p className="muted">
-      여행을 찾지 못했습니다. <TextLink to="/">내 여행으로</TextLink>
+      여행을 찾지 못했습니다. <TextLink to="/trips">내 여행으로</TextLink>
     </p>
   );
 }
@@ -209,7 +212,7 @@ function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip
               onClick={() => {
                 if (confirm('이 여행의 일정, 예산, 기록을 모두 지울까요?')) {
                   remove(t.id);
-                  nav('/');
+                  nav('/trips');
                 }
               }}
             >

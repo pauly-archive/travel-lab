@@ -7,12 +7,12 @@
  * - 연결 여부, 화면에 보일 이메일과 이름, 마지막으로 맞춘 버전은 이 브라우저의 LocalStorage 에만 둡니다.
  *   서버는 Google 사용자 고유 번호만 저장하고 이메일과 이름은 저장하지 않습니다.
  * 동기화 흐름:
- * 1. 로그인하면 서버 기록을 읽어 덮어쓸지 합칠지 정합니다 (planSync).
+ * 1. 로그인하면 서버로 사용자 ID를 확인하고 기록을 계정별로 분리합니다. 충돌 시 자동 덮어쓰지 않습니다.
  * 2. 그 뒤 기록이 바뀌면 몇 초 기다렸다가 같은 과정을 자동으로 합니다. 탭으로 돌아올 때도 합니다.
  * 3. 토큰이 만료되면 다시 연결 상태로 바뀌고, 버튼 한 번으로 다시 이어집니다.
  */
 import { useSyncExternalStore } from 'react';
-import { APP, PREFIX, onLocalChange, replaceLocal } from './store';
+import { APP, PREFIX, onLocalChange, replaceLocal, owner, recordPrefix, records, selectOwner } from './store';
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) || 'https://pauly-api.pauly1234.workers.dev';
 /** Music Lab 과 같은 공개 클라이언트 ID. 비밀값이 아닙니다 */
@@ -25,13 +25,14 @@ const RECORD_URL = `${API_BASE}/api/v1/projects/${APP}/records/data`;
 export const LOCAL_ONLY = new Set(['theme', CLOUD_KEY, 'sync-meta']);
 
 export type Data = Record<string, unknown>;
-export type CloudStatus = 'off' | 'reconnect' | 'syncing' | 'synced' | 'error';
+export type CloudStatus = 'off' | 'reconnect' | 'syncing' | 'synced' | 'error' | 'conflict' | 'pending';
 
 export interface CloudState {
   enabled: boolean;
   email: string;
   name: string;
   lastRev: number | null;
+  lastFingerprint: string | null;
   lastSyncedAt: number | null;
   status: CloudStatus;
   error: string;
@@ -80,46 +81,32 @@ export function mergeData(local: Data, remote: Data): Data {
 export const sameData = (a: Data, b: Data) => JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
 const sortKeys = (o: Data) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0)));
 
-export type SyncPlan = { action: 'upload'; data: Data } | { action: 'merge'; data: Data };
-
-/**
- * 서버 기록과 이 기기 기록, 마지막으로 맞춘 버전을 보고 할 일을 정합니다.
- * - 서버 기록이 없으면 이 기기 기록을 올립니다.
- * - 서버 버전이 마지막으로 맞춘 버전과 같으면 이 기기 기록으로 덮어씁니다. 이 기기에서 지운 항목도 그대로 반영됩니다.
- * - 다르면 다른 기기가 그 사이에 올린 것이므로 합쳐서 이 기기와 서버에 모두 반영합니다.
- */
-export function planSync(local: Data, remote: { version: number; data: Data } | null, lastRev: number | null): SyncPlan {
-  if (!remote) return { action: 'upload', data: local };
-  if (lastRev !== null && remote.version === lastRev) return { action: 'upload', data: local };
-  return { action: 'merge', data: mergeData(local, remote.data) };
+export type SyncPlan = { action: 'upload' | 'download' | 'none' | 'conflict'; data: Data };
+/** 충돌 시 어느 쪽도 자동으로 덮어쓰지 않습니다. 마지막 동기화 내용과 비교합니다. */
+export function planSync(local: Data, remote: { version: number; data: Data } | null, lastRev: number | null, unchanged = false): SyncPlan {
+  if (!remote) return { action: lastRev === null ? 'upload' : 'conflict', data: local };
+  if (sameData(local, remote.data)) return { action: 'none', data: local };
+  if (lastRev === remote.version) return { action: 'upload', data: local };
+  if (unchanged || (lastRev === null && Object.keys(local).length === 0)) return { action: 'download', data: remote.data };
+  return { action: 'conflict', data: local };
 }
-
-/* ---------- 이 브라우저의 기록 묶음 ---------- */
-
-export function snapshot(): Data {
-  const out: Data = {};
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (!k || !k.startsWith(PREFIX)) continue;
-    const name = k.slice(PREFIX.length);
-    if (LOCAL_ONLY.has(name)) continue;
-    try {
-      out[name] = JSON.parse(localStorage.getItem(k) ?? 'null');
-    } catch {
-      // 읽지 못한 값은 올리지 않습니다
-    }
-  }
-  return out;
+async function fingerprint(data: Data): Promise<string> {
+  const value = JSON.stringify(sortKeys(data));
+  if (!crypto.subtle) return value;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
+export const snapshot = () => records();
 
 /* ---------- 서버 요청 ---------- */
 
 export class AuthExpired extends Error {}
 
-async function api(token: string, init: RequestInit & { ifMatch?: number }, fetcher: typeof fetch) {
+async function api(token: string, init: RequestInit & { ifMatch?: number; createOnly?: boolean }, fetcher: typeof fetch) {
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
   if (init.body) headers['Content-Type'] = 'application/json';
   if (init.ifMatch !== undefined) headers['If-Match'] = `"${init.ifMatch}"`;
+  if (init.createOnly) headers['If-None-Match'] = '*';
   let res: Response;
   try {
     res = await fetcher(RECORD_URL, { method: init.method, body: init.body, headers });
@@ -141,7 +128,7 @@ export async function readRemote(token: string, fetcher: typeof fetch = fetch): 
 /** 성공하면 새 버전, 다른 기기가 먼저 올렸으면 null */
 export async function writeRemote(token: string, data: Data, baseVersion: number | null, fetcher: typeof fetch = fetch): Promise<number | null> {
   const body = JSON.stringify({ app: APP, savedAt: new Date().toISOString(), data });
-  const res = await api(token, { method: 'PUT', body, ifMatch: baseVersion ?? undefined }, fetcher);
+  const res = await api(token, { method: 'PUT', body, ifMatch: baseVersion ?? undefined, createOnly: baseVersion === null }, fetcher);
   if (res.status === 409) return null;
   if (!res.ok) throw new Error(res.status === 413 ? '기록이 너무 커서 올리지 못했습니다.' : '서버에 기록을 올리지 못했습니다.');
   return ((await res.json()) as { data: { version: number } }).data.version;
@@ -149,7 +136,7 @@ export async function writeRemote(token: string, data: Data, baseVersion: number
 
 /* ---------- 상태 저장소 ---------- */
 
-const OFF: CloudState = { enabled: false, email: '', name: '', lastRev: null, lastSyncedAt: null, status: 'off', error: '' };
+const OFF: CloudState = { enabled: false, email: '', name: '', lastRev: null, lastFingerprint: null, lastSyncedAt: null, status: 'off', error: '' };
 
 function loadToken(): string | null {
   try {
@@ -176,7 +163,7 @@ function saveToken(t: string | null) {
 
 function loadState(): CloudState {
   try {
-    const p = JSON.parse(localStorage.getItem(PREFIX + CLOUD_KEY) ?? 'null') as Partial<CloudState> | null;
+    const p = JSON.parse(localStorage.getItem(recordPrefix() + CLOUD_KEY) ?? 'null') as Partial<CloudState> | null;
     if (!p?.enabled) return OFF;
     return {
       ...OFF,
@@ -184,6 +171,7 @@ function loadState(): CloudState {
       email: String(p.email ?? ''),
       name: String(p.name ?? ''),
       lastRev: typeof p.lastRev === 'number' ? p.lastRev : null,
+      lastFingerprint: typeof p.lastFingerprint === 'string' ? p.lastFingerprint : null,
       lastSyncedAt: typeof p.lastSyncedAt === 'number' ? p.lastSyncedAt : null,
       status: loadToken() ? 'synced' : 'reconnect',
     };
@@ -196,10 +184,10 @@ let state: CloudState = typeof localStorage === 'undefined' ? OFF : loadState();
 const listeners = new Set<() => void>();
 function set(patch: Partial<CloudState>) {
   state = { ...state, ...patch };
-  const { enabled, email, name, lastRev, lastSyncedAt } = state;
+  const { enabled, email, name, lastRev, lastFingerprint, lastSyncedAt } = state;
   try {
-    if (enabled) localStorage.setItem(PREFIX + CLOUD_KEY, JSON.stringify({ enabled, email, name, lastRev, lastSyncedAt }));
-    else localStorage.removeItem(PREFIX + CLOUD_KEY);
+    if (enabled) localStorage.setItem(recordPrefix() + CLOUD_KEY, JSON.stringify({ enabled, email, name, lastRev, lastFingerprint, lastSyncedAt }));
+    else localStorage.removeItem(recordPrefix() + CLOUD_KEY);
   } catch {
     // 저장 공간을 쓸 수 없으면 이번 화면에서만 유지합니다
   }
@@ -225,103 +213,167 @@ function validToken(): string | null {
 
 let running: Promise<void> | null = null;
 let pending = false;
+let generation = 0;
+let connecting = false;
+const CONFLICT = '두 기기의 기록이 다릅니다. 어느 쪽을 사용할지 로그인 화면에서 선택해 주세요. 기존 기록은 자동으로 덮어쓰지 않습니다.';
+const backupKey = () => recordPrefix() + 'conflict-backup';
+function preserve(data: Data) {
+  localStorage.setItem(backupKey(), JSON.stringify({ app: APP, exportedAt: new Date().toISOString(), data }, null, 2));
+}
+export const conflictBackup = () => localStorage.getItem(backupKey());
 
-async function syncOnce(fetcher: typeof fetch) {
+async function syncOnce(fetcher: typeof fetch, choice?: 'local' | 'server') {
   const token = validToken();
-  if (!token) return;
+  if (!token || !owner() || connecting) return;
+  const epoch = generation;
+  const active = () => generation === epoch;
   set({ status: 'syncing', error: '' });
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
       const remote = await readRemote(token, fetcher);
+      if (!active()) return;
       const local = snapshot();
-      const plan = planSync(local, remote, state.lastRev);
-      if (plan.action === 'merge' && !sameData(plan.data, local)) replaceLocal(plan.data, LOCAL_ONLY);
-      if (remote && sameData(plan.data, remote.data)) {
-        // 서버가 이미 같은 기록이면 올리지 않고 버전만 맞춥니다
-        set({ lastRev: remote.version, lastSyncedAt: Date.now(), status: 'synced' });
-        return;
+      const unchanged = state.lastFingerprint !== null && (await fingerprint(local)) === state.lastFingerprint;
+      if (!active()) return;
+      let plan = planSync(local, remote, state.lastRev, unchanged);
+      if (choice === 'server') { preserve(local); plan = { action: 'download', data: remote?.data ?? {} }; }
+      if (choice === 'local') { if (remote) preserve(remote.data); plan = { action: 'upload', data: local }; }
+      if (plan.action === 'conflict') { set({ status: 'conflict', error: CONFLICT }); return; }
+      const hash = await fingerprint(plan.data);
+      if (!active()) return;
+      if (!sameData(snapshot(), local)) { pending = true; return; }
+      if (plan.action === 'download') replaceLocal(plan.data, LOCAL_ONLY);
+      let version = remote?.version ?? null;
+      if (plan.action === 'upload') {
+        version = await writeRemote(token, plan.data, remote?.version ?? null, fetcher);
+        if (!active()) return;
+        if (version === null) {
+          if (choice) { set({ status: 'conflict', error: CONFLICT }); return; }
+          continue;
+        }
       }
-      const v = await writeRemote(token, plan.data, remote ? remote.version : null, fetcher);
-      if (v !== null) {
-        set({ lastRev: v, lastSyncedAt: Date.now(), status: 'synced' });
-        return;
-      }
-      // 읽고 쓰는 사이에 다른 기기가 올렸으면 다시 읽어 합칩니다
+      set({ lastRev: version, lastFingerprint: hash, lastSyncedAt: Date.now(), status: 'synced' });
+      return;
     }
-    set({ status: 'error', error: '다른 기기와 동시에 바뀌어 맞추지 못했습니다. 잠시 뒤 다시 해 주세요.' });
+    set({ status: 'conflict', error: CONFLICT });
   } catch (e) {
+    if (!active()) return;
     if (e instanceof AuthExpired) {
       saveToken(null);
       set({ status: 'reconnect', error: e.message });
     } else set({ status: 'error', error: e instanceof Error ? e.message : '동기화하지 못했습니다.' });
   }
 }
-
-export function syncNow(fetcher: typeof fetch = fetch): Promise<void> {
-  // 동기화 중에 기록이 또 바뀌면 끝난 뒤 한 번 더 돌립니다
-  if (running) {
-    pending = true;
-    return running;
-  }
+export function syncNow(fetcher: typeof fetch = fetch, choice?: 'local' | 'server'): Promise<void> {
+  if (running) { pending = true; return running; }
   running = (async () => {
     do {
       pending = false;
-      await syncOnce(fetcher);
-    } while (pending && state.status === 'synced');
-  })().finally(() => {
-    running = null;
-  });
+      await syncOnce(fetcher, choice);
+      choice = undefined;
+    } while (pending && !connecting);
+  })().finally(() => { running = null; });
   return running;
 }
-
-/** Google 버튼이 준 ID 토큰으로 연결합니다 */
-export async function connect(credential: string, fetcher: typeof fetch = fetch) {
-  const { email, name } = readClaims(credential);
-  saveToken(credential);
-  // 다른 계정으로 연결하면 이전 계정 기준의 버전을 버립니다
-  const same = state.enabled && email === state.email;
-  set({ enabled: true, email, name, lastRev: same ? state.lastRev : null, error: '' });
-  await syncNow(fetcher);
+export function resolveConflict(choice: 'local' | 'server') { return syncNow(fetch, choice); }
+export const guestRecords = () => records(null);
+export async function importGuest() {
+  if (!owner()) return;
+  replaceLocal(mergeData(snapshot(), guestRecords()), LOCAL_ONLY);
+  await syncNow();
 }
 
+/** 계정 ID 는 Google 토큰의 표시용 이메일 대신 인증된 /me 응답으로 확인합니다. */
+export async function connect(credential: string, fetcher: typeof fetch = fetch) {
+  const epoch = ++generation;
+  connecting = true;
+  const { email, name } = readClaims(credential);
+  try {
+    const response = await fetcher(`${API_BASE}/api/v1/me`, { headers: { Authorization: `Bearer ${credential}` } });
+    if (response.status === 401) throw new AuthExpired('로그인을 확인하지 못했습니다. 다시 연결해 주세요.');
+    if (!response.ok) throw new Error('서버에서 계정을 확인하지 못했습니다. 기록은 이 브라우저에 남아 있습니다.');
+    const body = (await response.json()) as { data?: { userId?: string } };
+    const id = body.data?.userId;
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) throw new Error('계정 정보를 확인하지 못했습니다.');
+    if (generation !== epoch) return;
+    const legacy = !owner() && state.enabled && state.email === email ? state : null;
+    const legacyData = legacy ? guestRecords() : {};
+    selectOwner(id);
+    const saved = loadState();
+    // 이전 버전에서 같은 계정으로 연결했던 기록만 새 계정 저장 공간에 옮깁니다.
+    if (legacy && Object.keys(snapshot()).length === 0) {
+      replaceLocal(legacyData, LOCAL_ONLY);
+      for (const k of Object.keys(legacyData)) localStorage.removeItem(PREFIX + k);
+      localStorage.removeItem(PREFIX + CLOUD_KEY);
+    }
+    saveToken(credential);
+    set({ ...(legacy && !saved.enabled ? legacy : saved), enabled: true, email, name, status: 'syncing', error: '' });
+    connecting = false;
+    await syncNow(fetcher);
+  } catch (e) {
+    if (generation !== epoch) return;
+    set({ status: state.enabled ? 'reconnect' : 'off', error: e instanceof Error ? e.message : '계정을 확인하지 못했습니다.' });
+  } finally { if (generation === epoch) connecting = false; }
+}
 export function disconnect() {
+  generation++;
+  connecting = false;
   saveToken(null);
   window.google?.accounts?.id?.disableAutoSelect();
-  set({ ...OFF });
+  selectOwner(null);
+  state = { ...OFF };
+  listeners.forEach((l) => l());
 }
 
-/** 탈퇴: 서버의 계정과 모든 프로젝트 기록을 지우고 연결을 끊습니다. clearLocal 이면 이 브라우저 기록도 지웁니다 */
+/** 탈퇴는 실행하던 동기화가 끝난 다음 명시적으로 요청합니다. */
 export async function withdraw(opts: { clearLocal?: boolean } = {}, fetcher: typeof fetch = fetch) {
   const token = validToken();
   if (!token) throw new Error('로그인이 만료되었습니다. 위에서 다시 연결한 뒤 탈퇴해 주세요.');
-  let res: Response;
+  const currentOwner = owner();
+  const epoch = ++generation;
+  connecting = true;
   try {
-    res = await fetcher(`${API_BASE}/api/v1/me`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
-  } catch {
-    throw new Error('서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요.');
-  }
-  if (res.status !== 204) throw new Error('탈퇴하지 못했습니다. 잠시 뒤 다시 해 주세요.');
-  disconnect();
-  if (opts.clearLocal) replaceLocal({}, LOCAL_ONLY);
+    await running;
+    if (generation !== epoch || currentOwner !== owner()) throw new Error('계정이 변경되었습니다.');
+    const res = await fetcher(`${API_BASE}/api/v1/me`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+    if (res.status !== 204) throw new Error('탈퇴하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+    if (generation !== epoch) return;
+    if (opts.clearLocal) { replaceLocal({}, LOCAL_ONLY); localStorage.removeItem(backupKey()); }
+    localStorage.removeItem(recordPrefix() + CLOUD_KEY);
+    disconnect();
+  } finally { if (generation === epoch) connecting = false; }
 }
 
-/** 기록이 바뀌면 잠시 뒤 자동으로 동기화합니다. App 에서 한 번 시작합니다 */
-export function startAutoSync(delayMs = 4000): () => void {
+export function startAutoSync(delayMs = 1000): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const off = onLocalChange(() => {
-    if (!state.enabled || !loadToken()) return;
-    clearTimeout(timer);
-    timer = setTimeout(() => void syncNow(), delayMs);
-  });
-  const onFocus = () => {
-    if (state.enabled && loadToken() && document.visibilityState === 'visible') void syncNow();
+  const trigger = () => {
+    if (!state.enabled || connecting) return;
+    if (!validToken()) return;
+    if (!owner()) { const token = loadToken(); if (token) void connect(token); return; }
+    void syncNow();
   };
+  const off = onLocalChange(() => {
+    if (state.enabled && state.status !== 'conflict' && state.status !== 'syncing' && validToken()) set({ status: 'pending' });
+    clearTimeout(timer);
+    timer = setTimeout(trigger, delayMs);
+  });
+  // 같은 계정의 다른 탭에서 수정한 기록도 확인합니다.
+  const onStorage = (e: StorageEvent) => {
+    if (e.key?.startsWith(recordPrefix()) && !LOCAL_ONLY.has(e.key.slice(recordPrefix().length)) && !e.key.endsWith('conflict-backup')) {
+      clearTimeout(timer);
+      timer = setTimeout(trigger, delayMs);
+    }
+  };
+  const onFocus = () => { if (document.visibilityState === 'visible') trigger(); };
+  const onStorageError = () => set({ status: 'error', error: '브라우저 저장 공간이 부족합니다. 기록을 내보내고 공간을 확인해 주세요.' });
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(APP + ':storage-error', onStorageError);
   document.addEventListener('visibilitychange', onFocus);
-  // 새로고침 뒤 토큰이 남아 있으면 다른 기기에서 바뀐 기록을 바로 받아 옵니다
   onFocus();
   return () => {
-    off();
-    clearTimeout(timer);
+    off(); clearTimeout(timer);
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(APP + ':storage-error', onStorageError);
     document.removeEventListener('visibilitychange', onFocus);
   };
 }

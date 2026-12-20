@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Note, PageHeader, Section, Segmented } from './ui';
 import { checkEmail, checkPassword, PASSWORD_MIN } from './policy';
-import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw } from './sync';
+import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw, guestRecords, importGuest, resolveConflict, conflictBackup } from './sync';
 
 /** Music Lab 의 로그인 화면과 같은 구성: 구글 계정, 이메일 계정, 회원 탈퇴 */
 export function LoginPage() {
@@ -17,9 +17,11 @@ export function LoginPage() {
 
 const STATUS: Record<string, string> = {
   syncing: '동기화 중입니다.',
+  pending: '이 브라우저에 저장했습니다. 서버 동기화를 기다립니다.',
   synced: '동기화되어 있습니다. 기록이 바뀌면 몇 초 뒤 자동으로 올립니다.',
   reconnect: '로그인이 만료되었습니다. 아래 버튼으로 다시 연결해 주세요.',
   error: '동기화하지 못했습니다.',
+  conflict: '기록 충돌을 확인해 주세요.',
 };
 
 function GoogleBox() {
@@ -55,6 +57,30 @@ function GoogleBox() {
             </button>
           </div>
         </>
+      ) : null}
+      {enabled && status === 'conflict' ? (
+        <div className="mt-3 space-y-2">
+          <Note tone="warn">두 기기의 변경이 겹쳤습니다. 선택하기 전까지 어느 쪽도 자동으로 덮어쓰지 않습니다. 선택하지 않은 기록은 이 브라우저에 백업합니다.</Note>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn" onClick={() => { if (window.confirm('서버 기록으로 바꿀까요?')) void resolveConflict('server'); }}>서버 기록 사용</button>
+            <button type="button" className="btn" onClick={() => { if (window.confirm('이 기기의 기록을 서버에 올릴까요?')) void resolveConflict('local'); }}>이 기기 기록 사용</button>
+          </div>
+        </div>
+      ) : null}
+      {enabled && Object.keys(guestRecords()).length > 0 ? (
+        <div className="mt-3">
+          <p className="faint text-xs">비로그인 기록은 다른 계정으로 자동 전송하지 않습니다. 내 기록이 맞으면 가져올 수 있습니다.</p>
+          <button type="button" className="btn btn-sm mt-1" disabled={status === 'syncing' || status === 'reconnect'} onClick={() => { if (window.confirm('이 브라우저의 비로그인 기록을 현재 계정으로 복사할까요?')) void importGuest(); }}>비로그인 기록 가져오기</button>
+        </div>
+      ) : null}
+      {enabled && conflictBackup() ? (
+        <button type="button" className="btn btn-sm mt-2" onClick={() => {
+          const data = conflictBackup();
+          if (!data) return;
+          const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+          const a = document.createElement('a');
+          a.href = url; a.download = 'sync-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }}>충돌 백업 내보내기</button>
       ) : null}
       {needButton ? <div ref={btn} className={enabled ? 'mt-3' : ''} /> : null}
       {!enabled ? (

@@ -7,7 +7,7 @@
 - Travel Lab: 여행 일정과 장소와 예산과 기록을 한곳에서 관리하는 개인 여행 실험실입니다.
 - 배포 주소: https://pauly-archive.github.io/travel-lab/
 - 스택: React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Vitest, oxlint.
-- 지금은 백엔드 없이 정적 사이트로만 동작합니다. 기록은 브라우저 LocalStorage 에 `travel-lab:` 접두어로 저장합니다.
+- 정적 화면은 독립적으로 동작하며 로그인한 개인 기록은 공통 API와 동기화합니다. 기록은 브라우저 LocalStorage 에 `travel-lab:` 접두어로 저장합니다.
 
 ## 2. 구현 상태
 
@@ -20,7 +20,7 @@
 - 날짜별 여행 기록을 남깁니다
 - 기록 내보내기와 불러오기, 라이트와 다크 테마.
 
-- 로그인 화면: Music Lab 과 같은 구성입니다. Google Identity Services 로 ID 토큰을 받아 pauly-api 의 `/api/v1/projects/travel-lab/records/data` 와 자동으로 맞춥니다. 토큰은 sessionStorage 에만 두고, 서버 버전을 기억해 덮어쓸지 합칠지 정합니다(`planSync`). 테마와 연결 정보는 올리지 않습니다. 이메일 가입 양식은 서버 연결 전이라 입력 규칙 확인까지만 됩니다.
+- 로그인 화면: Music Lab 과 같은 구성입니다. Google Identity Services 로 ID 토큰을 받아 pauly-api 의 `/api/v1/projects/travel-lab/records/data` 와 자동으로 맞춥니다. 토큰은 sessionStorage 에만 두고, 서버 버전과 마지막 기록 지문을 확인합니다(`planSync`). 테마와 연결 정보는 올리지 않습니다. 이메일 가입 양식은 서버 연결 전이라 입력 규칙 확인까지만 됩니다.
 
 계획 (아직 없음):
 
@@ -28,9 +28,9 @@
 
 지킬 것:
 
-- 로그인하지 않은 상태에서는 서버로 요청을 보내지 않습니다.
+- 로그인하지 않은 상태에서는 개인 기록을 서버로 전송하지 않습니다.
 - 백엔드가 실패해도 정적 화면과 브라우저 기록은 그대로 동작해야 합니다.
-- 병합은 다른 기기가 먼저 올린 경우에만 합니다. 탈퇴처럼 되돌릴 수 없는 일은 반드시 사용자에게 확인합니다.
+- 양쪽 변경이 충돌하면 기록을 자동으로 덮어쓰지 않습니다. 탈퇴처럼 되돌릴 수 없는 일은 반드시 사용자에게 확인합니다.
 
 ## 3. 사실과 자료
 
@@ -65,3 +65,6 @@
 - 올리기 전에 `npm run check` 를 통과시킵니다. 타입 검사, 린트, 테스트, 빌드를 차례로 돌립니다.
 - main 에 올리면 `.github/workflows/deploy.yml` 이 같은 검사를 하고 배포합니다. Settings 의 Pages 소스가 GitHub Actions 방식이면 공식 deploy-pages 액션으로, 브랜치 방식이면 gh-pages 브랜치로 올립니다. 배포도 강제 푸시를 쓰지 않습니다.
 - 바뀐 내용은 README.md 와 이 문서에 기록합니다.
+
+- 계정별 로컬 저장 키에는 서버에서 검증한 사용자 ID를 사용합니다. 비로그인 기록 및 연결 메타데이터는 서버 기록에 섞지 않습니다.
+- 초기 생성과 기존 수정은 조건 헤더로 구분하며, 충돌 해결 전 원본을 보존합니다.
