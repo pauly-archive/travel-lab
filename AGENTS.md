@@ -56,5 +56,5 @@
 ## 7. 검사와 배포
 
 - 올리기 전에 `npm run check` 를 통과시킵니다. 타입 검사, 린트, 테스트, 빌드를 차례로 돌립니다.
-- main 에 올리면 `.github/workflows/deploy.yml` 이 같은 검사를 하고 gh-pages 브랜치로 배포합니다. 배포도 강제 푸시를 쓰지 않습니다.
+- main 에 올리면 `.github/workflows/deploy.yml` 이 같은 검사를 하고 배포합니다. Settings 의 Pages 소스가 GitHub Actions 방식이면 공식 deploy-pages 액션으로, 브랜치 방식이면 gh-pages 브랜치로 올립니다. 배포도 강제 푸시를 쓰지 않습니다.
 - 바뀐 내용은 README.md 와 이 문서에 기록합니다.

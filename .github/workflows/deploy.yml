@@ -51,6 +51,10 @@ jobs:
     permissions:
       contents: write
       pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://pauly-archive.github.io/travel-lab/
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
@@ -87,9 +91,30 @@ jobs:
           fi
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      # Settings 의 Pages 소스가 브랜치 방식인지 GitHub Actions 방식인지 확인한다.
+      - name: Detect Pages source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' 2>/dev/null || echo none)
+          echo "Pages 소스: $type"
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+
+      # 소스가 GitHub Actions 방식이면 공식 Pages 배포 액션으로 같은 빌드를 올린다.
+      - name: Upload Pages artifact
+        if: steps.pages.outputs.type == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        if: steps.pages.outputs.type == 'workflow'
+        uses: actions/deploy-pages@v4
+
       # GITHUB_TOKEN 으로 push 한 커밋은 Pages 빌드를 자동으로 시작하지 않으므로 직접 요청한다.
       # Pages 가 아직 꺼져 있으면 켜기를 시도하고, 권한이 없으면 안내만 남긴다.
       - name: Request Pages build
+        if: steps.pages.outputs.type != 'workflow'
         env:
           GH_TOKEN: ${{ github.token }}
           SITE_COMMIT: ${{ steps.publish.outputs.commit }}
