@@ -1,0 +1,122 @@
+name: CI and Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Force push guard
+        if: github.event_name == 'push' && github.event.forced
+        run: |
+          echo "::error::강제 push가 감지되었습니다. AGENTS.md의 Git 규칙에 따라 배포하지 않습니다."
+          exit 1
+      - run: npm ci
+      - name: Commit messages
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/check-commits.mjs "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            node scripts/check-commits.mjs "${{ github.event.before }}" "${{ github.sha }}"
+          fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    # main에 push된 빌드만 gh-pages 브랜치에 일반 push로 반영한다 (force push 사용 안 함).
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Push to gh-pages
+        id: publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir site && cd site
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin gh-pages; then
+            git checkout -q -b gh-pages FETCH_HEAD
+          else
+            git checkout -q --orphan gh-pages
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r ../dist/. .
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -q -m "chore: ${GITHUB_SHA::7} 빌드 배포"
+            git push origin gh-pages
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN 으로 push 한 커밋은 Pages 빌드를 자동으로 시작하지 않으므로 직접 요청한다.
+      # Pages 가 아직 꺼져 있으면 켜기를 시도하고, 권한이 없으면 안내만 남긴다.
+      - name: Request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_COMMIT: ${{ steps.publish.outputs.commit }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then
+            echo "Pages 가 꺼져 있어 gh-pages 브랜치로 켜기를 시도합니다."
+            if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages" -f "source[branch]=gh-pages" -f "source[path]=/" > /dev/null; then
+              echo "::warning::Pages 를 켜지 못했습니다. Settings 의 Pages 에서 gh-pages 브랜치를 소스로 지정해야 합니다."
+              exit 0
+            fi
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
+          for attempt in $(seq 1 45); do
+            build=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")
+            if [ "$(jq -r '.commit' <<< "$build")" = "$SITE_COMMIT" ]; then
+              case "$(jq -r '.status' <<< "$build")" in
+                built)
+                  echo "Pages 배포 완료: $SITE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                  ;;
+                errored)
+                  jq -r '.error.message' <<< "$build"
+                  exit 1
+                  ;;
+              esac
+            fi
+            sleep 10
+          done
+          echo "::error::Pages 빌드 완료를 확인하지 못했습니다."
+          exit 1

@@ -1,0 +1,191 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+export function cn(...parts: (string | false | null | undefined)[]): string {
+  return parts.filter(Boolean).join(' ');
+}
+
+export function PageHeader({ title, desc, actions }: { title: string; desc?: ReactNode; actions?: ReactNode }) {
+  return (
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h1 className="page-title">{title}</h1>
+        {desc ? <p className="page-desc max-w-3xl">{desc}</p> : null}
+      </div>
+      {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
+    </header>
+  );
+}
+
+export function Section({ title, children, aside, id }: { title?: string; children: ReactNode; aside?: ReactNode; id?: string }) {
+  return (
+    <section id={id} className="mt-6 first:mt-0">
+      {title || aside ? (
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          {title ? <h2 className="h2">{title}</h2> : <span />}
+          {aside}
+        </div>
+      ) : null}
+      {children}
+    </section>
+  );
+}
+
+export function Segmented<T extends string | number>({
+  value,
+  options,
+  onChange,
+  label,
+  size = 'md',
+}: {
+  value: T;
+  options: { value: T; label: ReactNode; title?: string; disabled?: boolean }[];
+  onChange: (v: T) => void;
+  label?: string;
+  size?: 'sm' | 'md';
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1">
+      {options.map((o) => (
+        <button
+          key={String(o.value)}
+          type="button"
+          role="radio"
+          aria-checked={o.value === value}
+          aria-pressed={o.value === value}
+          title={o.title}
+          disabled={o.disabled}
+          className={cn('chip', size === 'sm' && 'min-h-7 px-1.5 text-xs', o.disabled && 'opacity-40')}
+          onClick={() => onChange(o.value)}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <span className="label">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** 상세 설명은 필요할 때 펼쳐 보도록 */
+export function More({ summary = '자세히', children, open }: { summary?: string; children: ReactNode; open?: boolean }) {
+  return (
+    <details className="more mt-3" open={open}>
+      <summary>{summary}</summary>
+      <div className="mt-2 text-sm leading-6">{children}</div>
+    </details>
+  );
+}
+
+export function Note({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'warn' }) {
+  return (
+    <div
+      className={cn(
+        'my-3 border-l-2 py-1 pl-3 text-sm leading-6',
+        tone === 'warn' ? 'border-[var(--role-seventh)]' : 'border-[var(--accent)]',
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Planned({ title, items, phase }: { title: string; items?: string[]; phase?: string }) {
+  return (
+    <div className="panel p-4">
+      <p className="text-sm font-medium">{title}: 개발 예정</p>
+      {phase ? <p className="faint mt-1 text-xs">{phase}</p> : null}
+      {items && items.length ? (
+        <ul className="muted mt-2 list-disc pl-5 text-sm">
+          {items.map((i) => (
+            <li key={i}>{i}</li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
+  return (
+    <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
+      {rows.map(([k, v], i) => (
+        <div key={i} className="contents">
+          <dt className="muted">{k}</dt>
+          <dd className="min-w-0">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+  if (/^https?:/.test(to))
+    return (
+      <a href={to} target="_blank" rel="noreferrer noopener" className="link">
+        {children}
+      </a>
+    );
+  return (
+    <Link to={to} className="link">
+      {children}
+    </Link>
+  );
+}
+
+export function Tabs<T extends string>({
+  value,
+  tabs,
+  onChange,
+}: {
+  value: T;
+  tabs: { value: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div role="tablist" className="mb-4 flex flex-wrap gap-x-1 border-b border-[var(--border)]">
+      {tabs.map((t) => (
+        <button
+          key={t.value}
+          role="tab"
+          type="button"
+          aria-selected={t.value === value}
+          onClick={() => onChange(t.value)}
+          className={cn(
+            '-mb-px border-b-2 px-3 py-2 text-sm whitespace-nowrap',
+            t.value === value
+              ? 'border-[var(--accent)] font-medium text-[var(--fg)]'
+              : 'border-transparent text-[var(--fg-muted)] hover:text-[var(--fg)]',
+          )}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export type TagTone = 'sage' | 'sand' | 'sky' | 'clay' | 'lilac' | 'stone';
+
+/** 둥근 태그. 분류, 난이도, 관련 항목처럼 짧은 낱말에 쓴다. */
+export function Tag({ tone = 'stone', children, to }: { tone?: TagTone; children: ReactNode; to?: string }) {
+  const cls = `tag tag-${tone}`;
+  return to ? (
+    <Link to={to} className={cls}>
+      {children}
+    </Link>
+  ) : (
+    <span className={cls}>{children}</span>
+  );
+}
+
+export function TagList({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap gap-1.5">{children}</div>;
+}
