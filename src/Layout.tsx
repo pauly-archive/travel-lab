@@ -81,7 +81,7 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
       <footer className="border-t border-[var(--border)]">
         <div className="container-ml space-y-2 py-4 text-xs text-[var(--fg-faint)]">
           {footer}
-          <p>기록은 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 백업하려면 파일로 내보내 주세요.</p>
+          <p>기록은 이 브라우저에 저장됩니다. 로그인하면 서버와 자동으로 맞추고, 로그인하지 않아도 파일로 내보내 백업할 수 있습니다.</p>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn btn-sm" onClick={download}>
               기록 내보내기

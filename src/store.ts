@@ -20,18 +20,53 @@ export function load<T>(key: string, fallback: T, isValid: (x: unknown) => x is 
   }
 }
 
+const CHANGED = `${APP}:changed`;
+const REPLACED = `${APP}:replaced`;
+
 export function save<T>(key: string, value: T) {
   try {
-    localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    const next = JSON.stringify(value);
+    if (localStorage.getItem(PREFIX + key) === next) return;
+    localStorage.setItem(PREFIX + key, next);
+    window.dispatchEvent(new CustomEvent(CHANGED, { detail: key }));
   } catch {
     // 저장 공간을 쓸 수 없으면 이번 화면에서만 유지합니다
   }
+}
+
+/** 기록이 바뀔 때마다 부릅니다. 자동 동기화가 씁니다 */
+export function onLocalChange(fn: (key: string) => void): () => void {
+  const h = (e: Event) => fn(String((e as CustomEvent).detail));
+  window.addEventListener(CHANGED, h);
+  return () => window.removeEventListener(CHANGED, h);
+}
+
+/**
+ * 이 앱의 기록을 통째로 바꿉니다. keep 에 든 키(테마 같은 화면 설정)는 그대로 둡니다.
+ * 바꾼 뒤 열려 있는 화면이 새 값을 다시 읽도록 알립니다. 이때는 자동 동기화를 다시 부르지 않습니다.
+ */
+export function replaceLocal(data: Record<string, unknown>, keep: Set<string>) {
+  const remove: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(PREFIX) && !keep.has(k.slice(PREFIX.length))) remove.push(k);
+  }
+  remove.forEach((k) => localStorage.removeItem(k));
+  for (const [k, v] of Object.entries(data)) if (!keep.has(k)) localStorage.setItem(PREFIX + k, JSON.stringify(v));
+  window.dispatchEvent(new Event(REPLACED));
 }
 
 /** useState 와 같지만 값이 바뀔 때마다 LocalStorage 에 저장합니다 */
 export function useStored<T>(key: string, fallback: T, isValid: (x: unknown) => x is T) {
   const [value, setValue] = useState<T>(() => load(key, fallback, isValid));
   useEffect(() => save(key, value), [key, value]);
+  useEffect(() => {
+    const reload = () => setValue(load(key, fallback, isValid));
+    window.addEventListener(REPLACED, reload);
+    return () => window.removeEventListener(REPLACED, reload);
+    // fallback 과 isValid 는 호출하는 쪽에서 바뀌지 않는 값입니다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
   return [value, setValue] as const;
 }
 
@@ -50,13 +85,13 @@ export function exportAll(): string {
       }
     }
   }
-  return JSON.stringify({ app: 'travel-lab', exportedAt: new Date().toISOString(), data: out }, null, 2);
+  return JSON.stringify({ app: 'cooking-lab', exportedAt: new Date().toISOString(), data: out }, null, 2);
 }
 
 /** exportAll 로 만든 파일을 다시 불러옵니다. 성공하면 불러온 키 수를 돌려줍니다 */
 export function importAll(text: string): number {
   const parsed = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
-  if (parsed.app !== 'travel-lab' || !parsed.data || typeof parsed.data !== 'object') throw new Error('다른 앱의 파일입니다.');
+  if (parsed.app !== 'cooking-lab' || !parsed.data || typeof parsed.data !== 'object') throw new Error('다른 앱의 파일입니다.');
   let n = 0;
   for (const [k, v] of Object.entries(parsed.data)) {
     localStorage.setItem(PREFIX + k, JSON.stringify(v));
