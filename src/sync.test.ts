@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { APP, PREFIX, recordPrefix, save, selectOwner, exportAll, importAll } from './store';
-import { connect, disconnect, getCloud, planSync, readClaims, snapshot, syncNow, withdraw, writeRemote } from './sync';
+import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const jwt = (id: string, exp = Math.floor(Date.now() / 1000) + 3600) => `h.${b64({ exp, email: id + '@example.com', name: id, sub: id })}.s`;
@@ -89,5 +89,51 @@ describe('계정별 동기화', () => {
     const text = exportAll(); expect(JSON.parse(text)).toMatchObject({ app: APP, data: { list: [2] } });
     expect(importAll(text)).toBe(1); expect(localStorage.getItem(PREFIX + 'account:a:list')).toBe('[1]');
     expect(planSync({ list: [3] }, { version: 5, data: { list: [4] } }, 3).action).toBe('conflict');
+  });
+
+  it('새 탭이나 다시 방문해도 로그인한 계정의 기록을 보여 주고 이어서 저장합니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', [{ id: 'kept' }]); await syncNow(s.f);
+    sessionStorage.clear(); reloadAccount();
+    expect(getCloud().enabled).toBe(true); expect(getCloud().status).toBe('reconnect');
+    expect(snapshot()).toEqual({ list: [{ id: 'kept' }] });
+    const puts = s.calls.filter((c) => c.startsWith('PUT')).length;
+    save('list', [{ id: 'kept' }, { id: 'offline' }]);
+    await syncNow(s.f); expect(s.calls.filter((c) => c.startsWith('PUT')).length).toBe(puts);
+    await connect(jwt('a'), s.f);
+    expect(s.get('a')?.value.data).toEqual({ list: [{ id: 'kept' }, { id: 'offline' }] });
+  });
+  it('토큰이 만료된 계정에서 다른 계정으로 로그인해도 이전 계정 기록을 올리지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', ['a-secret']); await syncNow(s.f);
+    sessionStorage.clear(); reloadAccount(); save('list', ['a-secret', 'a-offline']);
+    await connect(jwt('b'), s.f);
+    expect(snapshot()).toEqual({}); expect(s.get('b')?.value.data).toEqual({});
+    expect(s.calls.some((c) => c === 'PUT b')).toBe(true);
+    disconnect(); await connect(jwt('a'), s.f);
+    expect(s.get('a')?.value.data).toEqual({ list: ['a-secret', 'a-offline'] });
+  });
+  it('두 기기가 동시에 처음 저장하면 먼저 저장한 기록을 덮어쓰지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', [{ id: 'first' }]); await syncNow(s.f);
+    disconnect(); localStorage.clear(); sessionStorage.clear();
+    selectOwner('a'); save('list', [{ id: 'second' }]);
+    await connect(jwt('a'), s.f);
+    expect(getCloud().status).toBe('conflict');
+    expect(s.get('a')?.value.data).toEqual({ list: [{ id: 'first' }] });
+    expect(snapshot()).toEqual({ list: [{ id: 'second' }] });
+  });
+  it('로그아웃한 뒤의 기록은 비로그인 공간에만 저장하고 서버로 보내지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', [1]); await syncNow(s.f); disconnect();
+    const before = s.calls.length; save('list', [2]); await syncNow(s.f);
+    expect(s.calls.length).toBe(before); expect(snapshot()).toEqual({ list: [2] });
+    await connect(jwt('a'), s.f); expect(snapshot()).toEqual({ list: [1] });
+  });
+  it('서버가 5xx 를 돌려주면 기록을 지우지 않고 오류 상태로 둡니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f); save('list', [1]);
+    const down = (async () => new Response('{}', { status: 503 })) as typeof fetch;
+    await syncNow(down);
+    expect(getCloud().status).toBe('error'); expect(snapshot()).toEqual({ list: [1] });
   });
 });

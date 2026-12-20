@@ -9,16 +9,29 @@ import { useEffect, useState, type SetStateAction } from 'react';
 export const APP = 'travel-lab';
 export const PREFIX = `${APP}:`;
 
-// 계정 자료는 검증된 서버 사용자 ID 별로 분리합니다. 탭마다 활성 계정이 다를 수 있습니다.
-const OWNER_KEY = PREFIX + 'active-owner';
+// 계정 자료는 검증된 서버 사용자 ID 별로 분리합니다.
+// 활성 계정은 LocalStorage 에 두어 새 탭이나 다시 방문했을 때도 같은 계정 기록을 보여 줍니다.
+// 로그아웃하면 지우므로 다음 사용자는 비로그인 기록만 봅니다.
+export const OWNER_KEY = PREFIX + 'active-owner';
 const CHANGED = `${APP}:changed`;
 const REPLACED = `${APP}:replaced`;
-export const owner = () => sessionStorage.getItem(OWNER_KEY);
+export function owner(): string | null {
+  try {
+    const legacy = sessionStorage.getItem(OWNER_KEY);
+    if (legacy) {
+      // 이전 버전은 탭 저장소에만 두어 새 탭에서 로그아웃된 것처럼 보였습니다.
+      localStorage.setItem(OWNER_KEY, legacy);
+      sessionStorage.removeItem(OWNER_KEY);
+    }
+    return localStorage.getItem(OWNER_KEY);
+  } catch { return null; }
+}
 export const recordPrefix = (id: string | null = owner()) => id ? PREFIX + 'account:' + encodeURIComponent(id) + ':' : PREFIX;
 const reserved = (key: string) => key.includes(':') || ['theme', 'cloud', 'sync-meta', 'conflict-backup', '__proto__', 'constructor', 'prototype'].includes(key);
 export function selectOwner(id: string | null) {
-  if (id) sessionStorage.setItem(OWNER_KEY, id);
-  else sessionStorage.removeItem(OWNER_KEY);
+  sessionStorage.removeItem(OWNER_KEY);
+  if (id) localStorage.setItem(OWNER_KEY, id);
+  else localStorage.removeItem(OWNER_KEY);
   window.dispatchEvent(new Event(REPLACED));
 }
 export function records(id: string | null = owner()): Record<string, unknown> {

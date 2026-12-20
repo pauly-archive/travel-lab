@@ -3,7 +3,8 @@
  *
  * 저장 위치: Music Lab 은 구글 드라이브에 저장하지만, 이 앱은 pauly-archive 공통 서버 pauly-api 에 저장합니다.
  * - 로그인하지 않으면 서버로 아무 요청도 보내지 않습니다.
- * - ID 토큰은 sessionStorage 에만 두고 탭을 닫거나 만료되면 사라집니다.
+ * - ID 토큰은 sessionStorage 에만 두고 탭을 닫거나 만료되면 사라집니다. 어느 계정인지는 LocalStorage 에 남겨
+ *   다시 방문해도 그 계정의 기록을 보여 주고, Google 자동 로그인으로 토큰을 다시 받습니다.
  * - 연결 여부, 화면에 보일 이메일과 이름, 마지막으로 맞춘 버전은 이 브라우저의 LocalStorage 에만 둡니다.
  *   서버는 Google 사용자 고유 번호만 저장하고 이메일과 이름은 저장하지 않습니다.
  * 동기화 흐름:
@@ -12,7 +13,7 @@
  * 3. 토큰이 만료되면 다시 연결 상태로 바뀌고, 버튼 한 번으로 다시 이어집니다.
  */
 import { useSyncExternalStore } from 'react';
-import { APP, PREFIX, onLocalChange, replaceLocal, owner, recordPrefix, records, selectOwner } from './store';
+import { APP, OWNER_KEY, PREFIX, onLocalChange, replaceLocal, owner, recordPrefix, records, selectOwner } from './store';
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) || 'https://pauly-api.pauly1234.workers.dev';
 /** Music Lab 과 같은 공개 클라이언트 ID. 비밀값이 아닙니다 */
@@ -344,6 +345,24 @@ export async function withdraw(opts: { clearLocal?: boolean } = {}, fetcher: typ
   } finally { if (generation === epoch) connecting = false; }
 }
 
+let resumeTried = 0;
+/** 계정이 연결된 브라우저에서 토큰만 만료되었으면 Google 자동 로그인을 한 번 시도합니다. */
+export function resumeSession(now = Date.now()) {
+  if (!state.enabled || loadToken() || now - resumeTried < 10 * 60_000) return;
+  resumeTried = now;
+  loadGsi().then((id) => {
+    id.initialize({ client_id: GOOGLE_CLIENT_ID, auto_select: true, callback: (r) => { if (r.credential) void connect(r.credential); } });
+    id.prompt();
+  }).catch(() => { /* 다시 연결 버튼으로 이어 갈 수 있습니다. */ });
+}
+
+/** 다른 탭에서 로그인하거나 로그아웃하면 이 탭의 계정 상태도 맞춥니다. */
+export function reloadAccount() {
+  generation++;
+  state = loadState();
+  listeners.forEach((l) => l());
+}
+
 export function startAutoSync(delayMs = 1000): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const trigger = () => {
@@ -359,12 +378,17 @@ export function startAutoSync(delayMs = 1000): () => void {
   });
   // 같은 계정의 다른 탭에서 수정한 기록도 확인합니다.
   const onStorage = (e: StorageEvent) => {
+    if (e.key === OWNER_KEY) { reloadAccount(); window.dispatchEvent(new Event(APP + ':replaced')); return; }
     if (e.key?.startsWith(recordPrefix()) && !LOCAL_ONLY.has(e.key.slice(recordPrefix().length)) && !e.key.endsWith('conflict-backup')) {
       clearTimeout(timer);
       timer = setTimeout(trigger, delayMs);
     }
   };
-  const onFocus = () => { if (document.visibilityState === 'visible') trigger(); };
+  const onFocus = () => {
+    if (document.visibilityState !== 'visible') return;
+    if (state.enabled && !loadToken()) resumeSession();
+    trigger();
+  };
   const onStorageError = () => set({ status: 'error', error: '브라우저 저장 공간이 부족합니다. 기록을 내보내고 공간을 확인해 주세요.' });
   window.addEventListener('storage', onStorage);
   window.addEventListener(APP + ':storage-error', onStorageError);
@@ -382,6 +406,7 @@ export function startAutoSync(delayMs = 1000): () => void {
 
 interface GsiId {
   initialize: (o: { client_id: string; callback: (r: { credential?: string }) => void; auto_select?: boolean }) => void;
+  prompt: () => void;
   renderButton: (el: HTMLElement, o: Record<string, unknown>) => void;
   disableAutoSelect: () => void;
 }
