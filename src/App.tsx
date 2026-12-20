@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { Layout } from './Layout';
+import { SyncPage } from './SyncPage';
 import { isArrayOf, newId, useStored } from './store';
 import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink } from './ui';
 import { isTrip, KINDS, mapLink, totals, toHome, tripDays, won, type Kind, type Trip } from './trips';
@@ -8,6 +9,7 @@ import { isTrip, KINDS, mapLink, totals, toHome, tripDays, won, type Kind, type 
 const NAV = [
   { to: '/', label: '내 여행' },
   { to: '/new', label: '새 여행' },
+  { to: '/sync', label: '동기화' },
   { to: '/about', label: '안내' },
 ];
 
@@ -24,6 +26,7 @@ export function App() {
         <Route path="/new" element={<TripForm onSave={upsert} />} />
         <Route path="/t/:id" element={<TripDetail trips={trips} onSave={upsert} remove={remove} />} />
         <Route path="/t/:id/edit" element={<EditRoute trips={trips} onSave={upsert} />} />
+        <Route path="/sync" element={<SyncPage />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">내 여행으로</TextLink></p>} />
       </Routes>
@@ -493,10 +496,11 @@ function About() {
           <li>지출 기록과 원화 합계. 환율은 직접 적은 값만 씁니다</li>
           <li>날짜별 여행 기록</li>
           <li>기록 파일로 내보내기와 불러오기</li>
+          <li>Google 로그인 뒤 서버로 올리기와 받기. 로그인하지 않아도 모든 기능이 동작합니다</li>
         </ul>
       </Section>
       <Section title="앞으로">
-        <Planned title="로그인과 동기화" phase="공통 백엔드 pauly-api 가 준비된 뒤" items={['Google 계정으로 로그인', '여러 기기에서 여행 동기화', '함께 가는 사람과 일정 공유']} />
+        <Planned title="자동 동기화" phase="공통 백엔드 pauly-api 연결 다음 단계" items={['저장할 때 자동으로 올리기', '여러 기기의 변경을 합치기']} />
       </Section>
     </>
   );
