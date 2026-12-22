@@ -1,0 +1,58 @@
+name: Refresh travel data
+on:
+  schedule:
+    # 매주 월요일 06:23 KST
+    - cron: '23 21 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: travel-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Collect and validate public snapshots
+        run: |
+          node scripts/fetch-destinations.mjs
+          node scripts/fetch-places.mjs
+      - name: Detect changes
+        id: changed
+        run: |
+          if git diff --quiet -- public/data/destinations.json public/data/places.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "공개 여행지 자료에 변경이 없습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci
+        if: steps.changed.outputs.changed == 'true'
+      - run: npm run check
+        if: steps.changed.outputs.changed == 'true'
+      - name: Publish checked data and request deployment
+        if: steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/destinations.json public/data/places.json
+          git commit -m "chore: 공개 여행지 자료 갱신"
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+          echo "검증한 자료를 저장하고 배포를 요청했습니다." >> "$GITHUB_STEP_SUMMARY"

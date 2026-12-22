@@ -71,7 +71,8 @@ for (const titles of chunks([...filenames.keys()],12)){
 if (places.length < cities.length*4 || cities.some(c=>places.filter(p=>p.city===c[2]).length<3) || places.filter(p=>p.image).length<places.length/2) throw new Error('수집 건수 또는 이미지가 부족해 이전 자료를 보존합니다.');
 places.sort((a,b)=>a.city.localeCompare(b.city,'ko')||a.name.localeCompare(b.name,'ko'));
 const previous=JSON.parse(readFileSync(priorPath,'utf8'));
-if(previous.places?.length>places.length || previous.places?.filter(p=>p.image).length>places.filter(p=>p.image).length) throw new Error('이전보다 장소가 줄었습니다. 자료를 검토해 주세요.');
+const ids = new Set(places.map(p=>p.id));
+if(previous.places?.some(p=>!ids.has(p.id)) || previous.places?.length>places.length || previous.places?.filter(p=>p.image).length>places.filter(p=>p.image).length) throw new Error('이전보다 장소가 줄었습니다. 자료를 검토해 주세요.');
 if(JSON.stringify(previous.places)===JSON.stringify(places)) {console.log('변경 없음');process.exit(0);}
 writeFileSync(priorPath+'.tmp',JSON.stringify({source:{name:'위키데이터',url:'https://www.wikidata.org/wiki/Wikidata:Licensing',license:'CC0 1.0',fetchedAt:new Date().toISOString().slice(0,10)},places},null,2)+'\n');renameSync(priorPath+'.tmp',priorPath);
 console.log('완료',places.length,'장소',places.filter(p=>p.image).length,'이미지');

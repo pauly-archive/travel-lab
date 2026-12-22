@@ -1,6 +1,6 @@
-// 위키데이터(CC0)에서 유네스코 세계유산 등재 번호가 있는 대표 항목만 나라별로 받아 src/data/places.json 으로 저장합니다.
+// 위키데이터(CC0)에서 유네스코 세계유산 등재 번호가 있는 대표 항목만 나라별로 받아 public/data/places.json 으로 저장합니다.
 // 실행: node scripts/fetch-places.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 
 const UA = 'TravelLabBuild/1.0 (educational static site; https://github.com/pauly-archive/travel-lab)';
 const QUERY = `
@@ -17,7 +17,7 @@ const SEA = new Set(['Q869', 'Q881', 'Q252', 'Q928', 'Q833', 'Q424', 'Q819', 'Q8
 const EAST = new Set(['Q884', 'Q423', 'Q17', 'Q148', 'Q865', 'Q711']);
 
 const url = 'https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(QUERY);
-const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } });
+const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(120000) });
 if (!res.ok) throw new Error('위키데이터 응답 ' + res.status);
 const rows = (await res.json()).results.bindings;
 const qid = (u) => u.slice(u.lastIndexOf('/') + 1);
@@ -26,7 +26,7 @@ for (const r of rows) {
   const id = qid(r.site.value);
   const country = qid(r.country.value);
   const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(r.coord.value);
-  if (!m) continue;
+  if (!m || !Number.isFinite(Number(m[1])) || !Number.isFinite(Number(m[2])) || Math.abs(Number(m[1])) > 180 || Math.abs(Number(m[2])) > 90) continue;
   let region = CONTINENT[qid(r.continent.value)];
   if (!region) continue;
   if (SEA.has(country)) region = '동남아시아';
@@ -52,5 +52,19 @@ const out = {
   source: { name: '위키데이터 세계유산 지정 장소', url: 'https://www.wikidata.org/wiki/Q9259', license: 'CC0 1.0', fetchedAt: new Date().toISOString().slice(0, 10) },
   places,
 };
-writeFileSync(new URL('../public/data/places.json', import.meta.url), JSON.stringify(out) + '\n');
+const dest = new URL('../public/data/places.json', import.meta.url);
+const previous = JSON.parse(readFileSync(dest, 'utf8'));
+const ids = new Set(places.map(p=>p.id));
+const previousCountries = new Set(previous.places.map(p=>p.country));
+const countries = new Set(places.map(p=>p.country));
+if (places.length < previous.places.length || countries.size < previousCountries.size || previous.places.some(p=>!ids.has(p.id))) {
+  throw new Error('기존 세계유산이 누락되었습니다. 출처의 변경사항을 검토하기 전까지 이전 자료를 유지합니다.');
+}
+if(JSON.stringify(previous.places) === JSON.stringify(places)) {
+  console.log('자료 변경 없음');
+  process.exit(0);
+}
+const tmp = new URL('../public/data/places.json.tmp', import.meta.url);
+writeFileSync(tmp, JSON.stringify(out) + '\n');
+renameSync(tmp, dest);
 console.log('places', places.length, 'countries', new Set(places.map((p) => p.country)).size);
