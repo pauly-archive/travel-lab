@@ -67,7 +67,7 @@
 - 충돌이 발생하면 원격 변경사항을 보존하면서 해결한다. 원격 브랜치 삭제 금지. 사용자 작업 및 다른 개발자의 변경사항 무단 삭제 금지.
 - 이미 반영된 작업을 되돌릴 경우 git revert를 사용한다.
 - 커밋 메시지는 `type: 한국어 설명` 형식입니다. type 은 feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert 중 하나이고 scope 는 쓰지 않습니다. `scripts/check-commits.mjs` 와 `.githooks/pre-push` 가 검사합니다.
-- 작성자 이메일은 GitHub noreply 주소를 씁니다.
+- 커밋 작성자와 커미터는 실제로 작업한 AI 도구로 적습니다. Claude는 `Claude <noreply@anthropic.com>`, Codex는 `Codex <codex@noreply.invalid>`를 씁니다. 저장소 주인의 이름과 메일은 쓰지 않습니다. .invalid는 실제 메일 주소가 될 수 없는 예약 도메인이라 다른 GitHub 계정과 연결되지 않습니다. 2026-12-22 이전 커밋은 강제 push 금지 규칙에 따라 그대로 둡니다.
 
 ## 7. 검사와 배포
 
