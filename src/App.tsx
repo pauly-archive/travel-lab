@@ -281,7 +281,7 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
         <Field label="갈 곳이나 할 일">
           <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
         </Field>
-        <Field label="종류" className="sm:col-span-2">
+        <Field label="종류" className="sm:col-span-2" group>
           <Segmented size="sm" value={kind} onChange={setKind} options={KINDS.map((k) => ({ value: k, label: k }))} />
         </Field>
         <Field label="메모 (선택)">
@@ -401,10 +401,10 @@ function MoneyTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Pa
         <Field label="금액">
           <input className="input" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
         </Field>
-        <Field label="통화">
+        <Field label="통화" group>
           <Segmented size="sm" value={currency} onChange={setCurrency} options={[{ value: 'local', label: cur }, { value: 'home', label: '원화' }]} />
         </Field>
-        <Field label="종류" className="sm:col-span-2">
+        <Field label="종류" className="sm:col-span-2" group>
           <Segmented size="sm" value={kind} onChange={setKind} options={KINDS.map((k) => ({ value: k, label: k }))} />
         </Field>
         <div className="sm:col-span-3">

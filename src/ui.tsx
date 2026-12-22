@@ -65,12 +65,20 @@ export function Segmented<T extends string | number>({
   );
 }
 
-export function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+export function Field({ label, children, className, group }: { label: string; children: ReactNode; className?: string; group?: boolean }) {
+  // 입력 칸 하나면 label 로 감싸 이름을 연결하고, 버튼 묶음이면 group 으로 이름을 붙입니다
+  if (group)
+    return (
+      <div className={className} role="group" aria-label={label}>
+        <span className="label">{label}</span>
+        {children}
+      </div>
+    );
   return (
-    <div className={className}>
+    <label className={className ? `block ${className}` : 'block'}>
       <span className="label">{label}</span>
       {children}
-    </div>
+    </label>
   );
 }
 
