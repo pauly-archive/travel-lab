@@ -129,19 +129,21 @@ export function ExplorePage({ onSave }: { onSave: (t: Trip) => void }) {
         </div>
       </div>
     </Section>
-    <Recommended plans={plans.filter(p=>p.country===country)} places={places} onSave={save} />
+    <Recommended plans={plans.filter(p=>p.country===country)} nearby={plans.filter(p=>p.country!==country&&(p.region===region||region===all))} places={places} onSave={save} />
     <details className="more mt-6"><summary>자료 출처와 이용 안내</summary><p className="faint text-sm mt-2">세계유산 {heritage.length.toLocaleString('ko-KR')}곳과 주요 도시 관광지 {destinations.length}곳은 <a className="link" href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">위키데이터 CC0 자료</a>입니다. 사진은 위키미디어 공용의 파일별 이용 조건에 따라 원본 비율로 표시합니다. 지도는 OpenStreetMap을 사용합니다. 요금, 영업시간, 예약과 이동 시간은 제공하지 않습니다.</p></details>
   </>;
 }
 
-function Recommended({ plans, places, onSave }: { plans: CataloguePlan[]; places: HeritagePlace[]; onSave: (trip: Trip)=>void }) {
+function Recommended({ plans: own, nearby, places, onSave }: { plans: CataloguePlan[]; nearby: CataloguePlan[]; places: HeritagePlace[]; onSave: (trip: Trip)=>void }) {
+  const plans = own.length ? own : nearby;
   const [id,setId]=useState('');
   const [start,setStart]=useState('');
   const [excluded,setExcluded]=useState<string[]>([]);
   const [error,setError]=useState('');
   const plan=plans.find(p=>p.id===id)??plans[0];
   if(!plan)return null;
-  return <Section title="공식 관광 안내 기반 추천 일정">
+  return <Section title={own.length ? "공식 관광 안내 기반 추천 일정" : "같은 지역의 추천 일정"}>
+    {own.length ? null : <p className="faint text-sm mb-2">이 나라의 추천 일정은 아직 없습니다. 같은 지역의 다른 나라 일정을 보여 줍니다.</p>}
     <div className="flex flex-wrap gap-2">{plans.map(p=><button className="chip" aria-pressed={p.id===plan.id} key={p.id} onClick={()=>{setId(p.id);setExcluded([]);setError('');}}>{p.title}</button>)}</div>
     <div className="panel mt-2 p-3">
       <p className="faint text-sm">기존 편집 일정입니다. 원하지 않는 장소는 제외할 수 있습니다. <a className="link" href={plan.source} target="_blank" rel="noreferrer">공식 관광 안내</a></p>
