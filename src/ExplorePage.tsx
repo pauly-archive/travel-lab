@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { catalogue, createTripFromPlan, createTripFromPlaces, isPlace, mergePlaces, routeDays, type CataloguePlan, type HeritagePlace } from './catalog';
+import { catalogue, createTripFromPlan, createTripFromPlaces, isPlace, mergeCatalogue, mergePlaces, routeDays, type CataloguePlan, type HeritagePlace } from './catalog';
 import { PageHeader, Note, Section } from './ui';
 import { TravelMap } from './TravelMap';
 import { type Trip } from './trips';
@@ -53,7 +53,7 @@ export function ExplorePage({ onSave }: { onSave: (t: Trip) => void }) {
     fetch(API_BASE + '/api/v1/catalog/travel', { signal: ctl.signal }).then(async r => {
       if (!r.ok) return;
       const body = await r.json() as { data?: CataloguePlan[] };
-      if (Array.isArray(body.data) && body.data.length && body.data.every(p => typeof p.id === 'string' && Array.isArray(p.days))) setPlans(body.data);
+      setPlans(mergeCatalogue(body.data));
     }).catch(() => {});
     return () => ctl.abort();
   }, []);

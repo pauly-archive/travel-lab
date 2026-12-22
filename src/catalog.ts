@@ -13,8 +13,24 @@ export interface CataloguePlan {
   days: string[][];
 }
 export const catalogue: CataloguePlan[] = raw;
+export function isCataloguePlan(value: unknown): value is CataloguePlan {
+  if (!value || typeof value !== 'object') return false;
+  const p = value as Record<string, unknown>;
+  const validString = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+  return ['id', 'region', 'country', 'city', 'currency', 'title', 'source'].every(k => validString(p[k]))
+    && /^https:\/\//.test(String(p.source)) && Array.isArray(p.days) && p.days.length > 0 && p.days.length <= 30
+    && p.days.every(d => Array.isArray(d) && d.length > 0 && d.every(validString));
+}
+
+/** 서버 자료가 늦게 배포되어도 내장 일정을 잃지 않습니다. */
+export function mergeCatalogue(server: unknown): CataloguePlan[] {
+  const entries = new Map(catalogue.map(p => [p.id, p]));
+  if (Array.isArray(server)) for (const p of server) if (isCataloguePlan(p)) entries.set(p.id, p);
+  return [...entries.values()];
+}
 // 기존 공식 관광 안내의 명칭과 위키데이터 표제가 다른 경우에만 확인된 항목을 연결합니다.
 const planAliases: Record<string, string> = {
+  '일본:금각사': 'Q270983', '대한민국:N서울타워': 'Q69134', '스페인:고딕 지구': 'Q17154',
   '일본:아사쿠사 센소지': 'Q615183', '일본:시부야 스크램블 교차로': 'Q21083961', '일본:교토 기온': 'Q926312',
   '프랑스:개선문': 'Q64436', '프랑스:샹젤리제': 'Q550', '영국:빅벤': 'Q41225',
   '싱가포르:불아사': 'Q839965', '싱가포르:머라이언 파크': 'Q6819812',

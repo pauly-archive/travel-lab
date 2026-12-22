@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
-import { catalogue, createTripFromPlan, createTripFromPlaces, isPlace, mergePlaces } from './catalog';
+import { catalogue, createTripFromPlan, createTripFromPlaces, isPlace, isCataloguePlan, mergeCatalogue, mergePlaces } from './catalog';
 import { isTrip } from './trips';
 import { isArrayOf, load, save, selectOwner } from './store';
 import citySnapshot from '../public/data/destinations.json';
 import heritageSnapshot from '../public/data/places.json';
-it('9개 공식 관광 출처 기반 계획에서 선택한 여행지를 내 여행으로 복사합니다', () => {
-  expect(catalogue.length).toBe(9);
-  expect(new Set(catalogue.map(p=>p.region)).size).toBe(4);
+it('19개 공식 관광 출처 기반 계획에서 선택한 여행지를 내 여행으로 복사합니다', () => {
+  expect(catalogue.length).toBe(19);
+  expect(new Set(catalogue.map(p=>p.region)).size).toBe(5);
   const plan = catalogue[0];
   const trip = createTripFromPlan(plan,'2027-01-02',[[plan.days[0][0]],[],[]]);
   expect(isTrip(trip)).toBe(true);
@@ -72,4 +72,13 @@ it('기존 추천 일정의 다른 표제는 확인된 위키데이터 항목으
   const trip = createTripFromPlan(catalogue[0],'2027-01-01',undefined,places);
   expect(trip.stops.find(s=>s.title==='아사쿠사 센소지')?.location?.source).toBe('https://www.wikidata.org/wiki/Q615183');
   expect(trip.stops.find(s=>s.title==='가미나리몬')?.location).toBeUndefined();
+});
+
+it('확장 일정과 유효한 서버 일정은 함께 표시하고 잘못된 자료는 제외합니다', () => {
+  expect(catalogue.every(isCataloguePlan)).toBe(true);
+  expect(new Set(catalogue.map(p => p.id)).size).toBe(19);
+  expect(mergeCatalogue(catalogue.slice(0,9))).toHaveLength(19);
+  expect(mergeCatalogue([{...catalogue[0], days: [null]}, {...catalogue[0], source: 'javascript:alert(1)'}])).toEqual(catalogue);
+  expect(mergeCatalogue([{...catalogue[0], id: 'more'}])).toHaveLength(20);
+  for (const plan of catalogue) expect(isTrip(createTripFromPlan(plan,'2027-01-01'))).toBe(true);
 });

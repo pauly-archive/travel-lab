@@ -216,5 +216,212 @@
         "프리다 칼로 박물관"
       ]
     ]
+  },
+  {
+    "id": "kyoto",
+    "region": "동아시아",
+    "country": "일본",
+    "city": "교토",
+    "currency": "JPY",
+    "title": "교토 3일",
+    "source": "https://www.kyoto.travel/en/getting-around/",
+    "days": [
+      [
+        "후시미 이나리 신사",
+        "기요미즈데라",
+        "기온"
+      ],
+      [
+        "니조성",
+        "금각사"
+      ],
+      [
+        "아라시야마"
+      ]
+    ]
+  },
+  {
+    "id": "osaka",
+    "region": "동아시아",
+    "country": "일본",
+    "city": "오사카",
+    "currency": "JPY",
+    "title": "오사카 3일",
+    "source": "https://osaka-info.jp/en/osaka/basic/popular-spot/",
+    "days": [
+      [
+        "오사카성",
+        "우메다 스카이 빌딩"
+      ],
+      [
+        "도톤보리",
+        "신세카이"
+      ],
+      [
+        "해유관"
+      ]
+    ]
+  },
+  {
+    "id": "seoul",
+    "region": "동아시아",
+    "country": "대한민국",
+    "city": "서울",
+    "currency": "KRW",
+    "title": "서울 2일",
+    "source": "https://english.visitseoul.net/mvp/Ifyouareabackpacker/ENN036493",
+    "days": [
+      [
+        "창덕궁",
+        "북촌 한옥마을"
+      ],
+      [
+        "N서울타워",
+        "명동"
+      ]
+    ]
+  },
+  {
+    "id": "rome",
+    "region": "유럽",
+    "country": "이탈리아",
+    "city": "로마",
+    "currency": "EUR",
+    "title": "로마 3일",
+    "source": "https://www.turismoroma.it/en/itineraries/rome-four-days-four-faces-eternal-city",
+    "days": [
+      [
+        "콜로세움",
+        "포로 로마노"
+      ],
+      [
+        "판테온",
+        "트레비 분수"
+      ],
+      [
+        "스페인 광장",
+        "보르게세 미술관"
+      ]
+    ]
+  },
+  {
+    "id": "barcelona",
+    "region": "유럽",
+    "country": "스페인",
+    "city": "바르셀로나",
+    "currency": "EUR",
+    "title": "바르셀로나 3일",
+    "source": "https://www.spain.info/gcc/en/route/5-days-barcelona-surroundings-itinerary/",
+    "days": [
+      [
+        "고딕 지구",
+        "람블라 거리"
+      ],
+      [
+        "사그라다 파밀리아",
+        "구엘 공원"
+      ],
+      [
+        "카사 밀라",
+        "카사 바트요"
+      ]
+    ]
+  },
+  {
+    "id": "sydney",
+    "region": "오세아니아",
+    "country": "오스트레일리아",
+    "city": "시드니",
+    "currency": "AUD",
+    "title": "시드니 2일",
+    "source": "https://www.sydney.com/uk/articles/top-attractions-in-sydney",
+    "days": [
+      [
+        "시드니 오페라 하우스",
+        "시드니 왕립식물원"
+      ],
+      [
+        "시드니 하버 브리지",
+        "본다이비치"
+      ]
+    ]
+  },
+  {
+    "id": "lisbon",
+    "region": "유럽",
+    "country": "포르투갈",
+    "city": "리스본",
+    "currency": "EUR",
+    "title": "리스본 1일",
+    "source": "https://www.visitlisboa.com/en/regions/belem",
+    "days": [
+      [
+        "제로니무스 수도원",
+        "벨렝탑",
+        "발견기념비"
+      ]
+    ]
+  },
+  {
+    "id": "prague",
+    "region": "유럽",
+    "country": "체코",
+    "city": "프라하",
+    "currency": "CZK",
+    "title": "프라하 2일",
+    "source": "https://prague.eu/en/home/discover/one-day-in-prague-you-wont-want-to-leave",
+    "days": [
+      [
+        "프라하성",
+        "성 비투스 대성당",
+        "카를교"
+      ],
+      [
+        "구시가지 광장",
+        "구시청사",
+        "화약탑"
+      ]
+    ]
+  },
+  {
+    "id": "istanbul",
+    "region": "유럽",
+    "country": "튀르키예",
+    "city": "이스탄불",
+    "currency": "TRY",
+    "title": "이스탄불 2일",
+    "source": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+    "days": [
+      [
+        "아야 소피아",
+        "술탄아흐메트 모스크",
+        "예레바탄 사라이"
+      ],
+      [
+        "톱카프 궁전",
+        "쉴레이마니예 모스크",
+        "그랜드 바자르"
+      ]
+    ]
+  },
+  {
+    "id": "cusco",
+    "region": "아메리카",
+    "country": "페루",
+    "city": "쿠스코",
+    "currency": "PEN",
+    "title": "쿠스코 3일",
+    "source": "https://www.peru.travel/attractions/sacred-valley",
+    "days": [
+      [
+        "쿠스코"
+      ],
+      [
+        "잉카 성스러운 계곡"
+      ],
+      [
+        "마추픽추"
+      ]
+    ]
   }
 ]
