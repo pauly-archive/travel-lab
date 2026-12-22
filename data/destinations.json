@@ -1,0 +1,1708 @@
+{
+  "source": {
+    "name": "위키데이터",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "license": "CC0 1.0",
+    "fetchedAt": "2026-12-22"
+  },
+  "places": [
+    {
+      "id": "city-Q926312",
+      "wikidata": "Q926312",
+      "unesco": "",
+      "name": "기온",
+      "en": "Gion",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 35.00349,
+      "lng": 135.77505,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gion.jpg/960px-Gion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Gion.jpg",
+        "author": "Andreas Tack",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "id": "city-Q221716",
+      "wikidata": "Q221716",
+      "unesco": "",
+      "name": "기요미즈데라",
+      "en": "Kiyomizu-dera",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 34.994830555556,
+      "lng": 135.78500277778,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Kiyomizu.jpg/960px-Kiyomizu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg",
+        "author": "Jordy Meow",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q1013399",
+      "wikidata": "Q1013399",
+      "unesco": "",
+      "name": "니조성",
+      "en": "Nijō Castle",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 35.014166666667,
+      "lng": 135.7475,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Nijo_Castle.jpg/960px-Nijo_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Nijo_Castle.jpg",
+        "author": "Keith Pomakis",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    },
+    {
+      "id": "city-Q270983",
+      "wikidata": "Q270983",
+      "unesco": "",
+      "name": "로쿠온지",
+      "en": "Kinkaku-ji Temple",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 35.0395,
+      "lng": 135.7285,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day%2C_Kyoto%2C_Japan.jpg/960px-Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day%2C_Kyoto%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q2859566",
+      "wikidata": "Q2859566",
+      "unesco": "",
+      "name": "아라시야마",
+      "en": "Arashiyama",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 35.00958333333333,
+      "lng": 135.6663888888889,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Arashiyama_%288741759830%29.jpg/960px-Arashiyama_%288741759830%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Arashiyama_(8741759830).jpg",
+        "author": "Takeshi Kuboki from Amagasaki, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q714828",
+      "wikidata": "Q714828",
+      "unesco": "",
+      "name": "후시미 이나리 신사",
+      "en": "Fushimi Inari-taisha",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "교토",
+      "currency": "JPY",
+      "lat": 34.967202,
+      "lng": 135.773386,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/960px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q160236",
+      "wikidata": "Q160236",
+      "unesco": "",
+      "name": "메트로폴리탄 미술관",
+      "en": "Metropolitan Museum of Art",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.779444444444444,
+      "lng": -73.96333333333334,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg/960px-Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg",
+        "author": "Hugo Schneider",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q125006",
+      "wikidata": "Q125006",
+      "unesco": "",
+      "name": "브루클린교",
+      "en": "Brooklyn Bridge",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.705666666666666,
+      "lng": -73.99633333333334,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/NYCBrooklynBridge.jpg/960px-NYCBrooklynBridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:NYCBrooklynBridge.jpg",
+        "author": "Taken by Jeffrey Bary, uploaded by CPacker",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q160409",
+      "wikidata": "Q160409",
+      "unesco": "",
+      "name": "센트럴 파크",
+      "en": "Central Park",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.7825,
+      "lng": -73.966111111111,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Southwest_corner_of_Central_Park%2C_looking_east%2C_NYC.jpg/960px-Southwest_corner_of_Central_Park%2C_looking_east%2C_NYC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Southwest_corner_of_Central_Park,_looking_east,_NYC.jpg",
+        "author": "Ed Yourdon from New York City, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q9188",
+      "wikidata": "Q9188",
+      "unesco": "",
+      "name": "엠파이어 스테이트 빌딩",
+      "en": "Empire State Building",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.748333333333335,
+      "lng": -73.98555555555555,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Empire_State_Building_%28aerial_view%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "source": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg",
+        "author": "Sam Valadi",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "id": "city-Q9202",
+      "wikidata": "Q9202",
+      "unesco": "",
+      "name": "자유의 여신상",
+      "en": "Statue of Liberty",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.689209166667,
+      "lng": -74.044425277778,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Statue_of_Liberty_and_a_sightseeing_boat%2C_Liberty_Island%2C_New_York.jpg/960px-Statue_of_Liberty_and_a_sightseeing_boat%2C_Liberty_Island%2C_New_York.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg",
+        "author": "Christian David",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q11259",
+      "wikidata": "Q11259",
+      "unesco": "",
+      "name": "타임스 스퀘어",
+      "en": "Times Square",
+      "country": "미국",
+      "region": "아메리카",
+      "city": "뉴욕",
+      "currency": "USD",
+      "lat": 40.7575,
+      "lng": -73.98583333333333,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/960px-New_york_times_square-terabass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg",
+        "author": "Terabass",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q500681",
+      "wikidata": "Q500681",
+      "unesco": "",
+      "name": "고쿄",
+      "en": "Tokyo Imperial Palace",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.6825,
+      "lng": 139.7521,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Kokyo0057.jpg/960px-Kokyo0057.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Kokyo0057.jpg",
+        "author": "Fg2",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "id": "city-Q746052",
+      "wikidata": "Q746052",
+      "unesco": "",
+      "name": "긴자",
+      "en": "Ginza",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.67135555555556,
+      "lng": 139.76562222222222,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/170312_Ginza_Tokyo_Japan01s3.jpg/960px-170312_Ginza_Tokyo_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:170312_Ginza_Tokyo_Japan01s3.jpg",
+        "author": "663highland",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q57965",
+      "wikidata": "Q57965",
+      "unesco": "",
+      "name": "도쿄 스카이트리",
+      "en": "Tokyo Skytree",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.710055555555556,
+      "lng": 139.8107222222222,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Tokyo_Skytree_2014_%E2%85%A2.jpg/960px-Tokyo_Skytree_2014_%E2%85%A2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg",
+        "author": "Kakidai",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q183536",
+      "wikidata": "Q183536",
+      "unesco": "",
+      "name": "도쿄 타워",
+      "en": "Tokyo Tower",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.658611111111114,
+      "lng": 139.74555555555557,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/960px-Tokyo_Tower_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+        "author": "Akonnchiroll",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q287165",
+      "wikidata": "Q287165",
+      "unesco": "",
+      "name": "메이지 신궁",
+      "en": "Meiji Jingū",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.676111111111,
+      "lng": 139.69916666667,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Courtyard_of_Meiji_Shrine_20190717.jpg/960px-Courtyard_of_Meiji_Shrine_20190717.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Meiji_Shrine_20190717.jpg",
+        "author": "Tokuzo in Edomura",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q615183",
+      "wikidata": "Q615183",
+      "unesco": "",
+      "name": "센소지",
+      "en": "Sensō-ji Temple",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.714555555556,
+      "lng": 139.79663888889
+    },
+    {
+      "id": "city-Q21083961",
+      "wikidata": "Q21083961",
+      "unesco": "",
+      "name": "시부야 스크램블 교차점",
+      "en": "Shibuya scramble crossing",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.659502777778,
+      "lng": 139.70054444444,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/960px-Shibuya_Crossing%2C_Aerial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg",
+        "author": "David Kernan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    {
+      "id": "city-Q746216",
+      "wikidata": "Q746216",
+      "unesco": "",
+      "name": "우에노 공원",
+      "en": "Ueno Imperial Grant Park",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "도쿄",
+      "currency": "JPY",
+      "lat": 35.712222,
+      "lng": 139.771111,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/UenoPark_Hanami.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "source": "https://commons.wikimedia.org/wiki/File:UenoPark_Hanami.jpg",
+        "author": "The original uploader was Sdalu at English Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q6373",
+      "wikidata": "Q6373",
+      "unesco": "",
+      "name": "대영박물관",
+      "en": "British Museum",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.519444444444446,
+      "lng": -0.12694444444444444,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/British_Museum_from_NE_2.JPG/960px-British_Museum_from_NE_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG",
+        "author": "Ham",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q160659",
+      "wikidata": "Q160659",
+      "unesco": "",
+      "name": "런던 아이",
+      "en": "London Eye",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.50333333333333,
+      "lng": -0.11972222222222223,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/London-Eye-2009.JPG/960px-London-Eye-2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG",
+        "author": "Khamtran",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q62378",
+      "wikidata": "Q62378",
+      "unesco": "",
+      "name": "런던탑",
+      "en": "Tower of London",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.5082,
+      "lng": -0.076198055555556,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Tower_of_London_viewed_from_the_River_Thames.jpg/960px-Tower_of_London_viewed_from_the_River_Thames.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg",
+        "author": "Bob Collowan",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q42182",
+      "wikidata": "Q42182",
+      "unesco": "",
+      "name": "버킹엄 궁전",
+      "en": "Buckingham Palace",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.501,
+      "lng": -0.142,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Buckingham_Palace%2C_London_-_April_2009.jpg/960px-Buckingham_Palace%2C_London_-_April_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace,_London_-_April_2009.jpg",
+        "author": "Diliff",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q41225",
+      "wikidata": "Q41225",
+      "unesco": "",
+      "name": "빅 벤",
+      "en": "Big Ben",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.50067,
+      "lng": -0.12457,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/960px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+        "author": "Christian David",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q5933",
+      "wikidata": "Q5933",
+      "unesco": "",
+      "name": "웨스트민스터 사원",
+      "en": "Westminster Abbey",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.4994,
+      "lng": -0.127367,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Westminster-Abbey.JPG/960px-Westminster-Abbey.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Westminster-Abbey.JPG",
+        "author": "Σπάρτακος",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q83125",
+      "wikidata": "Q83125",
+      "unesco": "",
+      "name": "타워 브리지",
+      "en": "Tower Bridge",
+      "country": "영국",
+      "region": "유럽",
+      "city": "런던",
+      "currency": "GBP",
+      "lat": 51.50555555555555,
+      "lng": -0.07527777777777778,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/London_-_London_Tower_Bridge_-_140806_171049.jpg/960px-London_-_London_Tower_Bridge_-_140806_171049.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:London_-_London_Tower_Bridge_-_140806_171049.jpg",
+        "author": "Barcex",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q841506",
+      "wikidata": "Q841506",
+      "unesco": "",
+      "name": "보르게세 미술관",
+      "en": "Galleria Borghese",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.91421,
+      "lng": 12.492144,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Rome_-_Gallerie_Borghese_avant_restauration_-_1963.jpg/960px-Rome_-_Gallerie_Borghese_avant_restauration_-_1963.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Rome_-_Gallerie_Borghese_avant_restauration_-_1963.jpg",
+        "author": "Jacques Boutigny",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q848072",
+      "wikidata": "Q848072",
+      "unesco": "",
+      "name": "스페인 광장",
+      "en": "Spanish Steps",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.90611,
+      "lng": 12.48278,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Piazza_di_Spagna_%28Rome%29_0004.jpg/960px-Piazza_di_Spagna_%28Rome%29_0004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg",
+        "author": "Arnaud 25",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q10285",
+      "wikidata": "Q10285",
+      "unesco": "",
+      "name": "콜로세움",
+      "en": "Colosseum",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.890277777778,
+      "lng": 12.492222222222,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Panoramic_photograph_of_interior_of_Colosseum.jpg/960px-Panoramic_photograph_of_interior_of_Colosseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Panoramic_photograph_of_interior_of_Colosseum.jpg",
+        "author": "ThePhotografer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q185382",
+      "wikidata": "Q185382",
+      "unesco": "",
+      "name": "트레비 분수",
+      "en": "Trevi Fountain",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.900932251961315,
+      "lng": 12.48331263850277,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Trevi_Fountain_-_Roma_cropped.jpg/960px-Trevi_Fountain_-_Roma_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg",
+        "author": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q99309",
+      "wikidata": "Q99309",
+      "unesco": "",
+      "name": "판테온",
+      "en": "Pantheon",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.89861111111111,
+      "lng": 12.476944444444445,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/960px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+        "author": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q180212",
+      "wikidata": "Q180212",
+      "unesco": "",
+      "name": "포로 로마노",
+      "en": "Roman Forum",
+      "country": "이탈리아",
+      "region": "유럽",
+      "city": "로마",
+      "currency": "EUR",
+      "lat": 41.8922,
+      "lng": 12.4852,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foro_Romano_Musei_Capitolini_Roma.jpg/960px-Foro_Romano_Musei_Capitolini_Roma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
+        "author": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but please mention me as the author and send me a message . This image is not in the public domain . Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media , if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved. Please if you think that any changes should be required, please inform the author. Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q524249",
+      "wikidata": "Q524249",
+      "unesco": "",
+      "name": "국립 인류학 박물관",
+      "en": "National Museum of Anthropology",
+      "country": "멕시코",
+      "region": "아메리카",
+      "city": "멕시코시티",
+      "currency": "MXN",
+      "lat": 19.426111111111112,
+      "lng": -99.18611111111112,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Musee_National_Anthropologie-Entree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "source": "https://commons.wikimedia.org/wiki/File:Musee_National_Anthropologie-Entree.jpg",
+        "author": "kornemuz",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q1348507",
+      "wikidata": "Q1348507",
+      "unesco": "",
+      "name": "소칼로",
+      "en": "Zócalo",
+      "country": "멕시코",
+      "region": "아메리카",
+      "city": "멕시코시티",
+      "currency": "MXN",
+      "lat": 19.432778,
+      "lng": -99.133333,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Z%C3%B3calo%2C_Ciudad_de_M%C3%A9xico_%2832846556446%29_%28cropped%29.jpg/960px-Z%C3%B3calo%2C_Ciudad_de_M%C3%A9xico_%2832846556446%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Z%C3%B3calo,_Ciudad_de_M%C3%A9xico_(32846556446)_(cropped).jpg",
+        "author": "Comisión Mexicana de Filmaciones from México D. F., México",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q1072510",
+      "wikidata": "Q1072510",
+      "unesco": "",
+      "name": "차풀테펙성",
+      "en": "Chapultepec Castle",
+      "country": "멕시코",
+      "region": "아메리카",
+      "city": "멕시코시티",
+      "currency": "MXN",
+      "lat": 19.420555555556,
+      "lng": -99.181666666667,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Chapultepec_Castle_Mexico_City.webp/960px-Chapultepec_Castle_Mexico_City.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Chapultepec_Castle_Mexico_City.webp",
+        "author": "Sisgeo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q1139081",
+      "wikidata": "Q1139081",
+      "unesco": "",
+      "name": "팔라시꾸 공연장",
+      "en": "Palace of Fine arts",
+      "country": "멕시코",
+      "region": "아메리카",
+      "city": "멕시코시티",
+      "currency": "MXN",
+      "lat": 19.435277777777777,
+      "lng": -99.14138888888888,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bellas_Artes_01.jpg/960px-Bellas_Artes_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Bellas_Artes_01.jpg",
+        "author": "Xavier Quetzalcoatl Contreras Castillo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q2663377",
+      "wikidata": "Q2663377",
+      "unesco": "",
+      "name": "Frida Kahlo Museum",
+      "en": "Frida Kahlo Museum",
+      "country": "멕시코",
+      "region": "아메리카",
+      "city": "멕시코시티",
+      "currency": "MXN",
+      "lat": 19.355143,
+      "lng": -99.162525,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Museo_Frida_Kahlo.JPG/960px-Museo_Frida_Kahlo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Museo_Frida_Kahlo.JPG",
+        "author": "No machine-readable author provided. Nachtwächter assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q212867",
+      "wikidata": "Q212867",
+      "unesco": "",
+      "name": "구엘 공원",
+      "en": "Park Güell",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.41361111111111,
+      "lng": 2.1527777777777777,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Reptil_Parc_Guell_Barcelona.jpg/960px-Reptil_Parc_Guell_Barcelona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Reptil_Parc_Guell_Barcelona.jpg",
+        "author": "Baikonur",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q850593",
+      "wikidata": "Q850593",
+      "unesco": "",
+      "name": "람블라 거리",
+      "en": "La Rambla",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.381389,
+      "lng": 2.173056
+    },
+    {
+      "id": "city-Q48435",
+      "wikidata": "Q48435",
+      "unesco": "",
+      "name": "사그라다 파밀리아",
+      "en": "Basilica and Expiatory Church of the Holy Family",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.40369,
+      "lng": 2.17433,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/960px-SF_maig_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg",
+        "author": "Canaan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q207870",
+      "wikidata": "Q207870",
+      "unesco": "",
+      "name": "카사 밀라",
+      "en": "Casa Milà",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.395277777778,
+      "lng": 2.1616666666667,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Casa_Mil%C3%A0%2C_general_view.jpg/960px-Casa_Mil%C3%A0%2C_general_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0,_general_view.jpg",
+        "author": "Thomas Ledl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q461371",
+      "wikidata": "Q461371",
+      "unesco": "",
+      "name": "카사 바트요",
+      "en": "Casa Batlló",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.39158,
+      "lng": 2.16492,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Casa_Batllo_Overview_Barcelona_Spain_cut.jpg/960px-Casa_Batllo_Overview_Barcelona_Spain_cut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
+        "author": "ChristianSchd",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q17154",
+      "wikidata": "Q17154",
+      "unesco": "",
+      "name": "Gothic Quarter",
+      "en": "Gothic Quarter",
+      "country": "스페인",
+      "region": "유럽",
+      "city": "바르셀로나",
+      "currency": "EUR",
+      "lat": 41.382777777778,
+      "lng": 2.1769444444444,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Barcelona_-_Carrer_del_Bisbe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Carrer_del_Bisbe.jpg",
+        "author": "Llull",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q873769",
+      "wikidata": "Q873769",
+      "unesco": "",
+      "name": "방콕 왕궁",
+      "en": "Grand Palace",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.750138888889,
+      "lng": 100.49202777778,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Grand_Palace_Bangkok%2C_Thailand.jpg/960px-Grand_Palace_Bangkok%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Grand_Palace_Bangkok,_Thailand.jpg",
+        "author": "Andy Marchand",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q724970",
+      "wikidata": "Q724970",
+      "unesco": "",
+      "name": "왓 아룬",
+      "en": "Wat Arun",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.743688888888888,
+      "lng": 100.48891944444445,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Wat_Arun_from_Chao_Phraya_River.jpg/960px-Wat_Arun_from_Chao_Phraya_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_from_Chao_Phraya_River.jpg",
+        "author": "Diliff",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    {
+      "id": "city-Q1059910",
+      "wikidata": "Q1059910",
+      "unesco": "",
+      "name": "왓 포",
+      "en": "Wat Pho",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.746388888889,
+      "lng": 100.49361111111,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Outside_wall_Wat_Pho.jpg/960px-Outside_wall_Wat_Pho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Outside_wall_Wat_Pho.jpg",
+        "author": "Emielwiki",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q1045876",
+      "wikidata": "Q1045876",
+      "unesco": "",
+      "name": "왓 프라깨오",
+      "en": "Wat Phra Kaew",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.751388888888888,
+      "lng": 100.49277777777777,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/960px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg",
+        "author": "Original image: Ninara from Helsinki, Finland. Edit: TSP",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    {
+      "id": "city-Q2916351",
+      "wikidata": "Q2916351",
+      "unesco": "",
+      "name": "짐 톰프슨의 집",
+      "en": "Jim Thompson House",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.74916667,
+      "lng": 100.52833333,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Jim_Thompson_House_spirit_house.JPG/960px-Jim_Thompson_House_spirit_house.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Thompson_House_spirit_house.JPG",
+        "author": "BrokenSphere",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    {
+      "id": "city-Q1068311",
+      "wikidata": "Q1068311",
+      "unesco": "",
+      "name": "짜뚜짝 시장",
+      "en": "Chatuchak Weekend Market",
+      "country": "태국",
+      "region": "동남아시아",
+      "city": "방콕",
+      "currency": "THB",
+      "lat": 13.800833333333,
+      "lng": 100.55138888889,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chatuchak_Market_%288270018927%29.jpg/960px-Chatuchak_Market_%288270018927%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Chatuchak_Market_(8270018927).jpg",
+        "author": "Ian Gratton from Sutton-n-Craven, North Yorkshire, England",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q482485",
+      "wikidata": "Q482485",
+      "unesco": "",
+      "name": "경복궁",
+      "en": "Gyeongbokgung",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.5798841,
+      "lng": 126.9767996
+    },
+    {
+      "id": "city-Q494407",
+      "wikidata": "Q494407",
+      "unesco": "",
+      "name": "국립중앙박물관",
+      "en": "National Museum of Korea",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.52388888888889,
+      "lng": 126.98027777777777,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Front_view_of_national_museum_of_korea.jpg/960px-Front_view_of_national_museum_of_korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_national_museum_of_korea.jpg",
+        "author": "Jinah78",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q482631",
+      "wikidata": "Q482631",
+      "unesco": "",
+      "name": "덕수궁",
+      "en": "Deoksugung",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.56611111111111,
+      "lng": 126.975
+    },
+    {
+      "id": "city-Q490981",
+      "wikidata": "Q490981",
+      "unesco": "",
+      "name": "북촌 한옥마을",
+      "en": "Bukchon Hanok Village",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.58305556,
+      "lng": 126.98361111,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bukchon_Village_Seoul.jpg/960px-Bukchon_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Bukchon_Village_Seoul.jpg",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q477157",
+      "wikidata": "Q477157",
+      "unesco": "",
+      "name": "창덕궁",
+      "en": "Changdeokgung",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.579444444444,
+      "lng": 126.99166666667
+    },
+    {
+      "id": "city-Q69134",
+      "wikidata": "Q69134",
+      "unesco": "",
+      "name": "YTN서울타워",
+      "en": "Namsan Seoul Tower",
+      "country": "대한민국",
+      "region": "동아시아",
+      "city": "서울",
+      "currency": "KRW",
+      "lat": 37.551216,
+      "lng": 126.988276
+    },
+    {
+      "id": "city-Q705551",
+      "wikidata": "Q705551",
+      "unesco": "",
+      "name": "뉴사우스웨일스 주 아트 갤러리",
+      "en": "Art Gallery of New South Wales",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.868611111111115,
+      "lng": 151.21722222222223,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/NSWAG.jpg/960px-NSWAG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:NSWAG.jpg",
+        "author": "Siegfried Nugent ( talk )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q54488",
+      "wikidata": "Q54488",
+      "unesco": "",
+      "name": "달링 하버",
+      "en": "Darling Harbour",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.872222222222,
+      "lng": 151.19916666667,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Darlingharbour_today.jpg/960px-Darlingharbour_today.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Darlingharbour_today.jpg",
+        "author": "Spilla at English Wikipedia",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "id": "city-Q673418",
+      "wikidata": "Q673418",
+      "unesco": "",
+      "name": "본다이비치",
+      "en": "Bondi Beach",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.89111111111111,
+      "lng": 151.27416666666667,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bondi_from_above.jpg/960px-Bondi_from_above.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Bondi_from_above.jpg",
+        "author": "Nick Ang",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q45178",
+      "wikidata": "Q45178",
+      "unesco": "",
+      "name": "시드니 오페라 하우스",
+      "en": "Sydney Opera House",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.857058,
+      "lng": 151.214897,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sydney_Opera_House_Sails.jpg/960px-Sydney_Opera_House_Sails.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Sails.jpg",
+        "author": "No machine-readable author provided. Roybb95~commonswiki assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q54489",
+      "wikidata": "Q54489",
+      "unesco": "",
+      "name": "시드니 왕립식물원",
+      "en": "Royal Botanic Gardens, Sydney",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.862222,
+      "lng": 151.2175,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sydney_Opera_house_3.jpg/960px-Sydney_Opera_house_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_house_3.jpg",
+        "author": "Pavel from Sydney, AU",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q54495",
+      "wikidata": "Q54495",
+      "unesco": "",
+      "name": "시드니 하버 브리지",
+      "en": "Sydney Harbour Bridge",
+      "country": "오스트레일리아",
+      "region": "오세아니아",
+      "city": "시드니",
+      "currency": "AUD",
+      "lat": -33.852232,
+      "lng": 151.210684,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/SydneyHarbourBridge1_gobeirne.jpg/960px-SydneyHarbourBridge1_gobeirne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:SydneyHarbourBridge1_gobeirne.jpg",
+        "author": "Photograph by Greg O'Beirne",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    {
+      "id": "city-Q630135",
+      "wikidata": "Q630135",
+      "unesco": "",
+      "name": "가든스 바이 더 베이",
+      "en": "Gardens by the Bay",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.283319,
+      "lng": 103.86527,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg",
+        "author": "Shiny Things .",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q6970475",
+      "wikidata": "Q6970475",
+      "unesco": "",
+      "name": "내셔널 갤러리 싱가포르",
+      "en": "National Gallery Singapore",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.29049,
+      "lng": 103.85186,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Padang_Atrium%2C_National_Gallery_Singapore_-_20151127-03.jpg/960px-Padang_Atrium%2C_National_Gallery_Singapore_-_20151127-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Padang_Atrium,_National_Gallery_Singapore_-_20151127-03.jpg",
+        "author": "Jacklee",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q548679",
+      "wikidata": "Q548679",
+      "unesco": "",
+      "name": "마리나 베이 샌즈",
+      "en": "Marina Bay Sands",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.2825,
+      "lng": 103.86,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Marina_Bay_Sands_Hotel_3_%2831345110894%29.jpg/960px-Marina_Bay_Sands_Hotel_3_%2831345110894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_Hotel_3_(31345110894).jpg",
+        "author": "Tony Hisgett from Birmingham, UK",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q6819812",
+      "wikidata": "Q6819812",
+      "unesco": "",
+      "name": "머라이언 공원",
+      "en": "Merlion Park",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.28683,
+      "lng": 103.855,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Singapore_Merlion_BCT.jpg/960px-Singapore_Merlion_BCT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Singapore_Merlion_BCT.jpg",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q3046409",
+      "wikidata": "Q3046409",
+      "unesco": "",
+      "name": "싱가포르 식물원",
+      "en": "Singapore Botanic Gardens",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.3151,
+      "lng": 103.8162,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Singapore_Botanic_Gardens_Palm_Valley.jpg/960px-Singapore_Botanic_Gardens_Palm_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Singapore_Botanic_Gardens_Palm_Valley.jpg",
+        "author": "Calvin teo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q839965",
+      "wikidata": "Q839965",
+      "unesco": "",
+      "name": "Buddha Tooth Relic Temple and Museum",
+      "en": "Buddha Tooth Relic Temple and Museum",
+      "country": "싱가포르",
+      "region": "동남아시아",
+      "city": "싱가포르",
+      "currency": "SGD",
+      "lat": 1.28155,
+      "lng": 103.844,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/BTRTM_as_seen_from_Maxwell_MRT_entrance_%282025%29_-_img_03.jpg/960px-BTRTM_as_seen_from_Maxwell_MRT_entrance_%282025%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:BTRTM_as_seen_from_Maxwell_MRT_entrance_(2025)_-_img_03.jpg",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    {
+      "id": "city-Q964876",
+      "wikidata": "Q964876",
+      "unesco": "",
+      "name": "도톤보리",
+      "en": "Dōtonbori",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.66861111,
+      "lng": 135.50138889,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Osaka_Dotonbori_Ebisu_Bridge.jpg/960px-Osaka_Dotonbori_Ebisu_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+        "author": "Type specimen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q339859",
+      "wikidata": "Q339859",
+      "unesco": "",
+      "name": "사천왕사지",
+      "en": "Shitennō-ji Temple",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.6539,
+      "lng": 135.51645,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Shitennoji_%26_Abeno_Harukas.jpg/960px-Shitennoji_%26_Abeno_Harukas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Shitennoji_%26_Abeno_Harukas.jpg",
+        "author": "名古屋太郎",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q1049117",
+      "wikidata": "Q1049117",
+      "unesco": "",
+      "name": "신세카이",
+      "en": "Shinsekai",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.652222222222,
+      "lng": 135.50611111111,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg/960px-Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg",
+        "author": "Dick Thomas Johnson from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q321242",
+      "wikidata": "Q321242",
+      "unesco": "",
+      "name": "오사카성",
+      "en": "Osaka Castle",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.687222222222,
+      "lng": 135.52583333333,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/960px-Osaka_Castle_02bs3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_02bs3200.jpg",
+        "author": "663highland",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    {
+      "id": "city-Q1151808",
+      "wikidata": "Q1151808",
+      "unesco": "",
+      "name": "우메다 스카이 빌딩",
+      "en": "Umeda Sky Building",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.705277777778,
+      "lng": 135.48972222222,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2018_Umeda_Sky_Building.jpg/960px-2018_Umeda_Sky_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Umeda_Sky_Building.jpg",
+        "author": "Kakidai",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q1191885",
+      "wikidata": "Q1191885",
+      "unesco": "",
+      "name": "해유관",
+      "en": "Osaka Aquarium Kaiyukan",
+      "country": "일본",
+      "region": "동아시아",
+      "city": "오사카",
+      "currency": "JPY",
+      "lat": 34.654472222222,
+      "lng": 135.42888888889,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Osaka_Kaiyukan01s3872.jpg/960px-Osaka_Kaiyukan01s3872.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaka_Kaiyukan01s3872.jpg",
+        "author": "663highland",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    {
+      "id": "city-Q2981",
+      "wikidata": "Q2981",
+      "unesco": "",
+      "name": "노트르담 대성당",
+      "en": "Notre-Dame de Paris",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.853,
+      "lng": 2.3498,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/960px-Notre-Dame_de_Paris_2013-07-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg",
+        "author": "P e z i",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q19675",
+      "wikidata": "Q19675",
+      "unesco": "",
+      "name": "루브르 박물관",
+      "en": "Louvre",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.861111111111114,
+      "lng": 2.3358333333333334,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/960px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
+        "author": "Benh LIEU SONG",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    {
+      "id": "city-Q186115",
+      "wikidata": "Q186115",
+      "unesco": "",
+      "name": "몽마르트르",
+      "en": "Montmartre",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.886944444444,
+      "lng": 2.3411111111111,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Montmarte_2_%28pixinn.net%29.jpg/960px-Montmarte_2_%28pixinn.net%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Montmarte_2_(pixinn.net).jpg",
+        "author": "Christophe Meneboeuf",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q550",
+      "wikidata": "Q550",
+      "unesco": "",
+      "name": "샹젤리제 거리",
+      "en": "avenue des Champs-Élysées",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.86967,
+      "lng": 2.30786,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Avenue_des_Champs-%C3%89lys%C3%A9es_July_24%2C_2009_N1.jpg/960px-Avenue_des_Champs-%C3%89lys%C3%A9es_July_24%2C_2009_N1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Avenue_des_Champs-%C3%89lys%C3%A9es_July_24,_2009_N1.jpg",
+        "author": "Josh Hallett",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q64436",
+      "wikidata": "Q64436",
+      "unesco": "",
+      "name": "에투알 개선문",
+      "en": "Arc de Triomphe",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.87378,
+      "lng": 2.29504,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg/960px-Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg",
+        "author": "ZeusUpsistos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "id": "city-Q243",
+      "wikidata": "Q243",
+      "unesco": "",
+      "name": "에펠탑",
+      "en": "Eiffel Tower",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.858296,
+      "lng": 2.294479,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg",
+        "author": "Benh LIEU SONG",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "id": "city-Q23402",
+      "wikidata": "Q23402",
+      "unesco": "",
+      "name": "오르세 미술관",
+      "en": "Musée d'Orsay",
+      "country": "프랑스",
+      "region": "유럽",
+      "city": "파리",
+      "currency": "EUR",
+      "lat": 48.859972,
+      "lng": 2.326527,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/MuseeDOrsay.jpg/960px-MuseeDOrsay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:MuseeDOrsay.jpg",
+        "author": "Sanchezn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q1202019",
+      "wikidata": "Q1202019",
+      "unesco": "",
+      "name": "문묘",
+      "en": "Temple of Literature",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.028611,
+      "lng": 105.835556,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hanoi_Temple_of_Literature.jpg/960px-Hanoi_Temple_of_Literature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature.jpg",
+        "author": "The original uploader was Chuoibk at English Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q1048345",
+      "wikidata": "Q1048345",
+      "unesco": "",
+      "name": "베트남 민족학 박물관",
+      "en": "Vietnam Museum of Ethnology",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.0406,
+      "lng": 105.799,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Dan_toc_hoc_1.jpg/960px-Dan_toc_hoc_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Dan_toc_hoc_1.jpg",
+        "author": "vi:User:Rungbachduong",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "city-Q206219",
+      "wikidata": "Q206219",
+      "unesco": "",
+      "name": "탕롱 왕궁",
+      "en": "Imperial Citadel of Thăng Long",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.0325,
+      "lng": 105.83972,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Main_Gate_-_Citadel_of_Hanoi.jpg/960px-Main_Gate_-_Citadel_of_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Main_Gate_-_Citadel_of_Hanoi.jpg",
+        "author": "Grenouille vert",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "id": "city-Q1186043",
+      "wikidata": "Q1186043",
+      "unesco": "",
+      "name": "하노이 오페라 하우스",
+      "en": "Hanoi Opera House",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.024166666667,
+      "lng": 105.85777777778,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hanoi_Opera_House%2C_24_December_2016.jpg/960px-Hanoi_Opera_House%2C_24_December_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Hanoi_Opera_House,_24_December_2016.jpg",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "id": "city-Q1151254",
+      "wikidata": "Q1151254",
+      "unesco": "",
+      "name": "호안끼엠 호수",
+      "en": "Hoàn Kiếm Lake",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.028888888889,
+      "lng": 105.8525,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thap_Rua.jpg/960px-Thap_Rua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg",
+        "author": "Cyril Doussin from London, United Kingdom",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "id": "city-Q874234",
+      "wikidata": "Q874234",
+      "unesco": "",
+      "name": "호찌민 주석릉",
+      "en": "Ho Chi Minh Mausoleum",
+      "country": "베트남",
+      "region": "동남아시아",
+      "city": "하노이",
+      "currency": "VND",
+      "lat": 21.03666667,
+      "lng": 105.83472222,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Ho_chi_minh_mausoleum.jpg/960px-Ho_chi_minh_mausoleum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source": "https://commons.wikimedia.org/wiki/File:Ho_chi_minh_mausoleum.jpg",
+        "author": "Gregor Dodson",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    }
+  ]
+}
