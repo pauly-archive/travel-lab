@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-rou
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { ExplorePage } from './ExplorePage';
+import { TravelMap } from './TravelMap';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
 import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink } from './ui';
@@ -266,9 +267,11 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
     setMemo('');
     setTime('');
   };
+  const route = days.map((_,i) => t.stops.filter(s=>s.day===i && s.location).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(s=>({id:s.id,name:s.title,lat:s.location!.lat,lng:s.location!.lng})));
   return (
     <>
-      <div className="panel grid gap-3 p-3 sm:grid-cols-[auto_auto_1fr]">
+      {route.flat().length ? <Section title="일정 지도"><TravelMap places={route.flat()} route={route}/><p className="faint text-xs mt-2">좌표가 확인된 {route.flat().length}곳을 표시합니다. 나머지 장소는 아래 목록에서 확인합니다.</p></Section> : null}
+      <div className="panel grid gap-3 p-3 sm:grid-cols-[auto_auto_1fr] mt-4">
         <Field label="날짜">
           <DaySelect days={days} value={day} onChange={setDay} />
         </Field>
@@ -305,8 +308,10 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
                     <span className="min-w-0 flex-1">
                       {s.title}
                       {s.memo ? <span className="muted">, {s.memo}</span> : null}
+                      {s.location ? <a className="link text-xs ml-2" href={s.location.source} target="_blank" rel="noreferrer">장소 출처</a> : null}
+                      {s.source ? <a className="link text-xs ml-2" href={s.source} target="_blank" rel="noreferrer">일정 출처</a> : null}
                     </span>
-                    <a className="link text-xs" href={mapLink(`${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
+                    <a className="link text-xs" href={mapLink(s.location ? s.location.lat+','+s.location.lng : `${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
                       지도
                     </a>
                     <button type="button" className="btn btn-sm" onClick={() => update({ stops: t.stops.filter((x) => x.id !== s.id) })}>
@@ -328,7 +333,7 @@ function PlacesTab({ t, days }: { t: Trip; days: string[] }) {
   const items = t.stops.filter((s) => (!kind || s.kind === kind) && s.kind !== '이동');
   return (
     <>
-      <p className="muted mb-3 text-sm">일정에 적은 장소를 종류별로 모았습니다. 지도는 Google 지도 검색으로 열립니다.</p>
+      <p className="muted mb-3 text-sm">일정에 적은 장소를 종류별로 모았습니다. 좌표가 확인된 장소는 일정 지도에서 볼 수 있습니다. 외부 지도 검색도 가능합니다.</p>
       <Segmented size="sm" value={kind} onChange={setKind} options={[{ value: '', label: '전체' }, ...KINDS.filter((k) => k !== '이동').map((k) => ({ value: k, label: k }))]} />
       {items.length === 0 ? (
         <p className="faint mt-3 text-sm">장소가 없습니다. 일정 탭에서 추가해 주세요.</p>
@@ -339,7 +344,7 @@ function PlacesTab({ t, days }: { t: Trip; days: string[] }) {
               <Tag tone={KIND_TONE[s.kind]}>{s.kind}</Tag>
               <span className="min-w-0 flex-1">{s.title}</span>
               <span className="faint text-xs">{dayLabel(days, s.day)}</span>
-              <a className="link text-xs" href={mapLink(`${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
+              <a className="link text-xs" href={mapLink(s.location ? s.location.lat+','+s.location.lng : `${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
                 지도
               </a>
             </li>

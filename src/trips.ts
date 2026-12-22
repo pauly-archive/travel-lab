@@ -15,6 +15,8 @@ export interface Stop {
   title: string;
   kind: Kind;
   memo: string;
+  location?: { lat: number; lng: number; source: string };
+  source?: string;
 }
 
 export interface Expense {
@@ -50,7 +52,9 @@ export interface Trip {
 }
 
 const isKind = (x: unknown): x is Kind => (KINDS as readonly unknown[]).includes(x);
-const isStop = (x: unknown): x is Stop => isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.time) && isStr(x.title) && isKind(x.kind) && isStr(x.memo);
+const isStop = (x: unknown): x is Stop => isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.time) && isStr(x.title) && isKind(x.kind) && isStr(x.memo)
+  && (x.location === undefined || (isObj(x.location) && isNum(x.location.lat) && Math.abs(x.location.lat) <= 90 && isNum(x.location.lng) && Math.abs(x.location.lng) <= 180 && isStr(x.location.source) && /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(x.location.source)))
+  && (x.source === undefined || (isStr(x.source) && /^https:\/\//.test(x.source)));
 const isExpense = (x: unknown): x is Expense =>
   isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.label) && isNum(x.amount) && (x.currency === 'local' || x.currency === 'home') && isKind(x.kind);
 const isJournal = (x: unknown): x is Journal => isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.text);
