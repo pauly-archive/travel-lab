@@ -13,10 +13,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -37,7 +37,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -59,7 +59,7 @@ jobs:
       group: pages-deploy
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -104,12 +104,12 @@ jobs:
       # 소스가 GitHub Actions 방식이면 공식 Pages 배포 액션으로 같은 빌드를 올린다.
       - name: Upload Pages artifact
         if: steps.pages.outputs.type == 'workflow'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - name: Deploy to GitHub Pages
         if: steps.pages.outputs.type == 'workflow'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # GITHUB_TOKEN 으로 push 한 커밋은 Pages 빌드를 자동으로 시작하지 않으므로 직접 요청한다.
       # Pages 가 아직 꺼져 있으면 켜기를 시도하고, 권한이 없으면 안내만 남긴다.
