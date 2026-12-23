@@ -81,7 +81,10 @@ flowchart LR
 ## 경로
 
 - Vite 의 base 는 `/travel-lab/` 입니다
-- GitHub Pages 는 단일 페이지 앱 경로를 모르므로 빌드 때 `index.html` 을 `404.html` 로 복사합니다. 그래서 상세 주소로 바로 들어오면 서버 응답 코드는 404 이지만 화면은 정상으로 열립니다
+- GitHub Pages 는 단일 페이지 앱 경로를 모르므로 빌드 때 `index.html` 을 `404.html` 로 복사합니다. 그래서 목록에 없는 주소로 바로 들어오면 서버 응답 코드는 404 이지만 화면은 정상으로 열립니다
+- 빌드 때 `src/staticPages.ts` 가 고른 화면 주소 다섯 개마다 `index.html` 과 같은 내용의 html 도 만듭니다. 이 주소는 바로 들어와도 응답 코드가 200 입니다. 예를 들어 `/travel-lab/trips` 는 `trips.html` 이 받습니다
+- 내 여행 상세와 고치기 주소는 브라우저에만 있는 자료라 미리 만들 수 없어 지금도 `404.html` 이 받습니다
+- `src/staticPages.test.ts` 가 `App.tsx` 의 경로를 빠짐없이 다루는지 확인합니다
 
 ## 설계 결정
 
