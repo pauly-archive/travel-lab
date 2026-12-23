@@ -6,6 +6,7 @@ import { ExplorePage } from './ExplorePage';
 import { TravelMap } from './TravelMap';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
+import { icsFileName, localDate, statusLabel, tripStatus, tripToIcs } from './calendar';
 import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink } from './ui';
 import { isTrip, KINDS, mapLink, totals, toHome, tripDays, won, type Kind, type Trip } from './trips';
 
@@ -43,6 +44,7 @@ export function App() {
 
 function TripList({ trips }: { trips: Trip[] }) {
   const sorted = [...trips].sort((a, b) => b.start.localeCompare(a.start));
+  const today = localDate();
   return (
     <>
       <PageHeader
@@ -77,6 +79,7 @@ function TripList({ trips }: { trips: Trip[] }) {
                   <p className="faint text-xs">
                     {t.place} {t.start} ~ {t.end} ({days}일)
                   </p>
+                  {statusLabel(tripStatus(t.start, t.end, today)) ? <p className="muted text-xs">{statusLabel(tripStatus(t.start, t.end, today))}</p> : null}
                 </div>
                 <span className="muted text-sm">일정 {t.stops.length}곳</span>
                 <span className="muted text-sm">{sum === null ? '환율 필요' : won(sum)}</span>
@@ -204,6 +207,24 @@ function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip
         desc={`${t.place} ${t.start} ~ ${t.end} (${days.length}일)`}
         actions={
           <>
+            <button
+              type="button"
+              className="btn"
+              disabled={!days.length}
+              title="날짜마다 장소를 적은 하루 종일 일정 파일을 내려받습니다"
+              onClick={() => {
+                const ics = tripToIcs(t);
+                if (!ics) return;
+                const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = icsFileName(t.start);
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}
+            >
+              캘린더 파일
+            </button>
             <Link to={`/t/${t.id}/edit`} className="btn">
               고치기
             </Link>
@@ -506,6 +527,7 @@ function About() {
           <li>관광지, 식당, 숙소 장소 모아 보기와 Google 지도 검색 링크</li>
           <li>지출 기록과 원화 합계. 환율은 직접 적은 값만 씁니다</li>
           <li>날짜별 여행 기록</li>
+          <li>출발까지 남은 날 표시와 캘린더 파일 내보내기</li>
           <li>기록 파일로 내보내기와 불러오기</li>
           <li>구글 로그인과 자동 동기화, 회원 탈퇴. 로그인하지 않아도 모든 기능이 동작합니다</li>
         </ul>
