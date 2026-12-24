@@ -8,7 +8,7 @@ Travel Lab 이 쓰는 공개 자료와 이용 조건과 다시 받는 방법을 
 | --- | --- | --- | --- | --- |
 | 세계유산 장소 | `public/data/places.json` | 184개 나라 1438곳 | 위키데이터 CC0 1.0 | 2026-12-20 |
 | 도시 관광지 | `public/data/destinations.json` | 14개 도시 87곳 | 위키데이터 CC0 1.0 와 사진별 조건 | 2026-12-22 |
-| 추천 일정 | `src/data/catalog.json` 와 pauly-api travel_catalog 표 | 19개 | 각 나라와 도시의 공식 관광 안내를 참고해 이 사이트가 편집 | 일정마다 출처 주소 |
+| 추천 일정 | `src/data/catalog.json` 와 pauly-api travel_catalog 표 | 내장 22개와 서버 19개 | 각 나라와 도시의 공식 관광 안내를 참고해 이 사이트가 편집 | 일정마다 출처 주소 |
 | 지도 타일 | 저장하지 않음 | | OpenStreetMap 기여자. 지도 아래에 저작권 링크를 보여 줍니다 | 실시간 |
 
 ## 세계유산 장소

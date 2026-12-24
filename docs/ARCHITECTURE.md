@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 - 화면과 세계유산 목록과 도시 관광지 목록은 GitHub Pages 의 정적 파일입니다
-- 추천 일정 19개는 앱 안에도 들어 있어 pauly-api 가 응답하지 않아도 보입니다
+- 추천 일정 22개는 앱 안에도 들어 있어 pauly-api 가 응답하지 않아도 보입니다
 - 지도 타일과 사진은 저장소에 복제하지 않고 원래 주소에서 바로 불러옵니다
 
 ## 기술
@@ -50,7 +50,7 @@ flowchart LR
 | `src/policy.ts` | 이메일 가입 입력 규칙. 서버 연결 전이라 안내에만 씁니다 |
 | `src/Layout.tsx` | 머리글과 메뉴와 테마와 기록 내보내기 |
 | `src/ui.tsx` | 공통 화면 부품 |
-| `src/data/catalog.json` | 앱에 들어 있는 추천 일정 19개 |
+| `src/data/catalog.json` | 앱에 들어 있는 추천 일정 22개 |
 | `public/data/places.json` | 세계유산 장소 목록 |
 | `public/data/destinations.json` | 주요 도시 관광지 목록 |
 | `public/archive/index.html` | pauly-archive 서비스 목록 정적 페이지 |

@@ -54,7 +54,7 @@ npm run check
 | 사이트가 열리지 않음 | 이 저장소 Actions 의 CI and Deploy 기록과 Settings 의 Pages | 실패한 단계를 고쳐 다시 push 합니다 |
 | 최근 배포 뒤 화면이 깨짐 | 마지막 커밋 | 그 커밋을 `git revert` 해서 main 에 일반 push 합니다 |
 | 정기 수집 실패 | Refresh travel data 기록 | 스크립트가 멈춘 이유를 읽고 위키데이터 변경을 확인합니다. 이전 자료는 그대로 배포되어 있습니다 |
-| 추천 일정이 줄어 보임 | pauly-api 의 `/api/v1/catalog/travel` | 앱은 내장 일정을 함께 쓰므로 서버 응답이 비어도 19개가 보여야 합니다 |
+| 추천 일정이 줄어 보임 | pauly-api 의 `/api/v1/catalog/travel` | 앱은 내장 일정을 함께 쓰므로 서버 응답이 비어도 22개가 보여야 합니다 |
 | 지도가 회색으로 보임 | OpenStreetMap 타일 응답 | 타일 서버 문제면 기다립니다. 일정과 장소 목록은 지도 없이도 동작합니다 |
 | 동기화 오류 | pauly-api 의 `/health` 와 `/ready` | 서버가 돌아오면 앱이 다시 맞춥니다. 브라우저 기록은 그대로입니다 |
 

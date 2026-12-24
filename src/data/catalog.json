@@ -423,5 +423,56 @@
         "마추픽추"
       ]
     ]
+  },
+  {
+    "id": "cape-town",
+    "region": "아프리카",
+    "country": "남아프리카 공화국",
+    "city": "케이프타운",
+    "currency": "ZAR",
+    "title": "케이프타운 2일",
+    "source": "https://www.capetown.travel/top-attractions/tablemountain/",
+    "days": [
+      [
+        "테이블 마운틴"
+      ],
+      [
+        "커스텐보스 국립식물원"
+      ]
+    ]
+  },
+  {
+    "id": "delhi",
+    "region": "아시아",
+    "country": "인도",
+    "city": "델리",
+    "currency": "INR",
+    "title": "델리 2일",
+    "source": "https://www.incredibleindia.gov.in/en/trips/trip-listing/delights-of-delhi-a-tapestry-of-timeless-treasures",
+    "days": [
+      [
+        "델리 성",
+        "라지 가트"
+      ],
+      [
+        "라슈트라파티 바반",
+        "인디아 게이트"
+      ]
+    ]
+  },
+  {
+    "id": "dubai",
+    "region": "아시아",
+    "country": "아랍에미리트",
+    "city": "두바이",
+    "currency": "AED",
+    "title": "두바이 1일",
+    "source": "https://www.visitdubai.com/en/dubai-video/itinerary-1-day-in-dubai",
+    "days": [
+      [
+        "두바이 크리크",
+        "부르즈 할리파"
+      ]
+    ]
   }
 ]
