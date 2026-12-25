@@ -49,6 +49,9 @@ flowchart LR
 | `src/backup.ts` | 기록 파일 내보내기와 가져오기와 충돌 사본 파일 |
 | `src/sync.ts` | Google 로그인과 pauly-api 동기화와 충돌 처리와 탈퇴 |
 | `src/LoginPage.tsx` | 로그인과 동기화 상태와 충돌 선택과 탈퇴 화면 |
+| `src/StoragePage.tsx` | 저장 상태 화면. 저장 공간 사용량과 동기화와 최근 문제와 기록 파일 |
+| `src/BackupButtons.tsx` | 기록 내보내기와 가져오기와 충돌 사본 내려받기 버튼 |
+| `src/statusLog.ts` | 최근 문제 기록. 앱 전체에 하나만 둡니다 |
 | `src/policy.ts` | 이메일 가입 입력 규칙. 서버 연결 전이라 안내에만 씁니다 |
 | `src/Layout.tsx` | 머리글과 메뉴와 테마와 기록 내보내기와 가져오기 |
 | `src/ui.tsx` | 공통 화면 부품 |
@@ -73,6 +76,7 @@ flowchart LR
 | `travel-lab:cloud` | 로그인 연결 정보 | 올리지 않음 |
 | `travel-lab:sync-meta` | 마지막으로 맞춘 버전과 지문 | 올리지 않음 |
 | `travel-lab:conflict-backup` | 충돌 때 고르지 않은 쪽 기록이나 파일을 가져오기 전 기록. 공통 백업 형식(kind 는 conflict-backup)이고 한 칸만 둡니다 | 올리지 않음 |
+| `travel-lab:status-log` | 최근 문제 20개. 앱 전체에 하나이고 계정 공간에 넣지 않습니다 | 올리지 않음 |
 | `travel-lab:active-owner` | 지금 로그인한 내부 사용자 ID. 로그인 전 공간과 접두사가 같아 기록에서 거릅니다 | 올리지 않음 |
 
 - 로그인하면 기록 키 앞에 `travel-lab:account:<내부 ID>:` 가 붙어 계정마다 따로 저장합니다
@@ -84,7 +88,7 @@ flowchart LR
 
 - Vite 의 base 는 `/travel-lab/` 입니다
 - GitHub Pages 는 단일 페이지 앱 경로를 모르므로 빌드 때 `index.html` 을 `404.html` 로 복사합니다. 그래서 목록에 없는 주소로 바로 들어오면 서버 응답 코드는 404 이지만 화면은 정상으로 열립니다
-- 빌드 때 `src/staticPages.ts` 가 고른 화면 주소 다섯 개마다 `index.html` 과 같은 내용의 html 도 만듭니다. 이 주소는 바로 들어와도 응답 코드가 200 입니다. 예를 들어 `/travel-lab/trips` 는 `trips.html` 이 받습니다
+- 빌드 때 `src/staticPages.ts` 가 고른 화면 주소 여섯 개마다 `index.html` 과 같은 내용의 html 도 만듭니다. 이 주소는 바로 들어와도 응답 코드가 200 입니다. 예를 들어 `/travel-lab/trips` 는 `trips.html` 이 받습니다
 - 내 여행 상세와 고치기 주소는 브라우저에만 있는 자료라 미리 만들 수 없어 지금도 `404.html` 이 받습니다
 - `src/staticPages.test.ts` 가 `App.tsx` 의 경로를 빠짐없이 다루는지 확인합니다
 

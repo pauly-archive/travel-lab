@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { APP, PREFIX, recordPrefix, save, selectOwner } from './store';
 import { exportAll, importAll } from './backup';
+import { statusLog } from './statusLog';
 import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -164,6 +165,20 @@ describe('계정별 동기화', () => {
     await task;
     expect(snapshot()).toEqual({ list: ['b'] });
     expect(server.get('a')?.value.data).toEqual({ list: ['a'] });
+  });
+  it('동기화 오류와 충돌과 로그인 만료를 최근 문제에 남기고 기록은 올리지 않습니다', async () => {
+    statusLog.clear();
+    const s = fakeServer(); await connect(jwt('a'), s.f); save('list', [1]);
+    await syncNow((() => Promise.reject(new Error('offline'))) as typeof fetch);
+    expect(statusLog.list()[0]).toMatchObject({ kind: 'sync', message: '서버에 연결하지 못했습니다. 이 브라우저의 기록은 그대로 남아 있습니다.' });
+    await syncNow(s.f); s.set('a', 9, { list: [2] }); save('list', [3]); await syncNow(s.f);
+    expect(statusLog.list()[0].kind).toBe('conflict');
+    sessionStorage.setItem(APP + ':id-token', JSON.stringify({ token: jwt('a', 1), owner: 'a' }));
+    await syncNow(s.f);
+    expect(statusLog.list()[0].kind).toBe('auth');
+    expect(localStorage.getItem(PREFIX + 'status-log')).toContain('auth');
+    expect(snapshot()).toEqual({ list: [3] });
+    expect(s.get('a')?.value.data).toEqual({ list: [2] });
   });
   it('토큰이 없을 때 포커스나 화면 복귀로 Google 로그인을 부르지 않습니다', async () => {
     const s = fakeServer(); await connect(jwt('a'), s.f);

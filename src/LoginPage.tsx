@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Note, PageHeader, Section, Segmented } from './ui';
+import { Note, PageHeader, Section, Segmented, TextLink } from './ui';
 import { checkEmail, checkPassword, PASSWORD_MIN } from './policy';
 import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw, guestRecords, importGuest, resolveConflict, conflictBackup } from './sync';
 import { conflictFile, downloadText } from './backup';
@@ -9,6 +9,9 @@ export function LoginPage() {
   return (
     <div className="max-w-xl">
       <PageHeader title="로그인" desc="로그인하면 기록을 다른 기기에서도 이어서 볼 수 있습니다. 로그인하지 않아도 모든 기능을 쓸 수 있습니다." />
+      <p className="muted mb-4 text-sm">
+        저장 공간 사용량과 로그인 남은 시간과 최근 문제는 <TextLink to="/storage">저장 상태</TextLink> 화면에서 봅니다.
+      </p>
       <GoogleBox />
       <EmailBox />
       <WithdrawSection />

@@ -10,6 +10,7 @@ import { backupFileName, backupText, makeBackup, parseBackup } from './common';
 import { APP, isObj, isReserved, markChanged, records, replaceLocal } from './store';
 import { conflictBackup, LOCAL_ONLY, preserve } from './sync';
 import { isTrip } from './trips';
+import { statusLog } from './statusLog';
 
 export interface BackupDownload {
   name: string;
@@ -100,12 +101,17 @@ export type ImportOutcome = { ok: true; message: string; trips: number; dropped:
 /** 파일 글을 읽어 확인을 받은 뒤 가져옵니다. 로그인 중이면 평소 자동 동기화가 서버에 올립니다 */
 export function importAll(text: string, ask: (question: string) => boolean = (q) => window.confirm(q)): ImportOutcome {
   const r = readBackup(text);
-  if (!r.ok) return { ok: false, message: r.error, reason: 'invalid' };
+  if (!r.ok) {
+    statusLog.add('import', r.error);
+    return { ok: false, message: r.error, reason: 'invalid' };
+  }
   if (!ask(importQuestion(r))) return { ok: false, message: '가져오기를 취소했습니다. 기록은 그대로입니다.', reason: 'cancelled' };
   try {
     applyBackup(r.data);
   } catch {
-    return { ok: false, message: '브라우저 저장 공간이 부족해 가져오지 못했습니다. 지금 기록은 그대로입니다.', reason: 'storage' };
+    const message = '브라우저 저장 공간이 부족해 가져오지 못했습니다. 지금 기록은 그대로입니다.';
+    statusLog.add('storage', message);
+    return { ok: false, message, reason: 'storage' };
   }
   const trips = tripCount(r.data);
   return { ok: true, trips, dropped: r.dropped, message: `여행 ${trips}개를 가져왔습니다.${r.dropped ? ` 모양이 맞지 않는 항목 ${r.dropped}개는 버렸습니다.` : ''}` };

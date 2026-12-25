@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { cn } from './ui';
-import { downloadText, exportFile, importAll } from './backup';
+import { BackupButtons } from './BackupButtons';
 
 export interface NavItem {
   to: string;
@@ -19,29 +19,10 @@ function applyTheme(t: Theme) {
 export function Layout({ title, nav, children, footer }: { title: string; nav: NavItem[]; children: ReactNode; footer?: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) as Theme) || 'system');
   const [open, setOpen] = useState(false);
-  const [msg, setMsg] = useState('');
   useEffect(() => {
     localStorage.setItem(THEME_KEY, theme);
     applyTheme(theme);
   }, [theme]);
-
-  const download = () => {
-    downloadText(exportFile());
-    setMsg('지금 보고 있는 기록을 파일로 내보냈습니다.');
-  };
-  const upload = async (input: HTMLInputElement) => {
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-    let text = '';
-    try {
-      text = await file.text();
-    } catch {
-      setMsg('파일을 읽지 못했습니다.');
-      return;
-    }
-    setMsg(importAll(text).message);
-  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -82,16 +63,10 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
         <div className="container-ml space-y-2 py-4 text-xs text-[var(--fg-faint)]">
           {footer}
           <p>기록은 이 브라우저에 저장됩니다. 로그인하면 서버와 자동으로 맞추고, 로그인하지 않아도 파일로 내보내 백업할 수 있습니다.</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="btn btn-sm" onClick={download}>
-              기록 내보내기
-            </button>
-            <label className="btn btn-sm cursor-pointer">
-              기록 가져오기
-              <input type="file" accept="application/json,.json" className="hidden" onChange={(e) => void upload(e.currentTarget)} />
-            </label>
-            <span role="status" aria-live="polite">{msg}</span>
-          </div>
+          <BackupButtons />
+          <p>
+            저장 공간과 동기화와 최근 문제는 <Link className="link" to="/storage">저장 상태</Link>에서 봅니다.
+          </p>
           <p>
             개인 학습용 비영리 프로젝트입니다. <a className="link" href="https://github.com/pauly-archive/travel-lab">소스 코드</a>
           </p>

@@ -26,8 +26,8 @@ export function owner(): string | null {
   } catch { return null; }
 }
 export const recordPrefix = (id: string | null = owner()) => id ? PREFIX + 'account:' + encodeURIComponent(id) + ':' : PREFIX;
-/** 기록이 아닌 키입니다. 서버에 올리지 않고 내보내거나 가져오지 않습니다. active-owner 는 로그인 전 공간과 같은 접두사에 있어 함께 거릅니다 */
-const RESERVED = ['theme', 'cloud', 'sync-meta', 'conflict-backup', 'active-owner', '__proto__', 'constructor', 'prototype'];
+/** 기록이 아닌 키입니다. 서버에 올리지 않고 내보내거나 가져오지 않습니다. active-owner 와 status-log 는 앱 전체에 하나라 로그인 전 공간과 접두사가 같아 함께 거릅니다 */
+const RESERVED = ['theme', 'cloud', 'sync-meta', 'conflict-backup', 'active-owner', 'status-log', '__proto__', 'constructor', 'prototype'];
 export const isReserved = (key: string) => key.includes(':') || RESERVED.includes(key);
 export function selectOwner(id: string | null) {
   sessionStorage.removeItem(OWNER_KEY);
@@ -61,6 +61,11 @@ export function save<T>(key: string, value: T) {
   if (localStorage.getItem(k) === next) return;
   localStorage.setItem(k, next);
   window.dispatchEvent(new CustomEvent(CHANGED, { detail: key }));
+}
+/** 계정 전환이나 가져오기로 기록 전체가 바뀌면 부릅니다 */
+export function onReplaced(fn: () => void): () => void {
+  window.addEventListener(REPLACED, fn);
+  return () => window.removeEventListener(REPLACED, fn);
 }
 export function onLocalChange(fn: (key: string) => void): () => void {
   const h = (e: Event) => fn(String((e as CustomEvent).detail));

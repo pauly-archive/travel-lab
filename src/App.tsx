@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-rou
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { ExplorePage } from './ExplorePage';
+import { StoragePage } from './StoragePage';
 import { TravelMap } from './TravelMap';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
@@ -34,6 +35,7 @@ export function App() {
         <Route path="/t/:id" element={<TripDetail trips={trips} onSave={upsert} remove={remove} />} />
         <Route path="/t/:id/edit" element={<EditRoute trips={trips} onSave={upsert} />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/storage" element={<StoragePage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/trips">내 여행으로</TextLink></p>} />

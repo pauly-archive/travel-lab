@@ -13,6 +13,7 @@ export function routePages(): Record<string, string[]> {
     '/t/:id': [],
     '/t/:id/edit': [],
     '/login': ['login'],
+    '/storage': ['storage'],
     '/sync': ['sync'],
     '/about': ['about'],
   };

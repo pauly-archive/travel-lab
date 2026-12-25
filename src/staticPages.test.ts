@@ -11,6 +11,6 @@ describe('미리 만드는 주소', () => {
   });
   it('매개변수가 없는 경로는 그 주소를 만들고 내 여행 주소는 만들지 않습니다', () => {
     for (const [path, pages] of Object.entries(routePages())) expect(pages).toEqual(path.includes(':') ? [] : [path.slice(1)]);
-    expect(staticPages()).toEqual(['about', 'login', 'new', 'sync', 'trips']);
+    expect(staticPages()).toEqual(['about', 'login', 'new', 'storage', 'sync', 'trips']);
   });
 });
