@@ -79,7 +79,7 @@
 - 올리기 전에 `npm run check` 를 통과시킵니다. 타입 검사, 린트, 테스트, 빌드를 차례로 돌립니다.
 - main 에 올리면 `.github/workflows/deploy.yml` 이 같은 검사를 하고 배포합니다. Settings 의 Pages 소스가 GitHub Actions 방식이면 공식 deploy-pages 액션으로, 브랜치 방식이면 gh-pages 브랜치로 올립니다. 배포도 강제 푸시를 쓰지 않습니다.
 - 바뀐 내용은 README.md 와 이 문서에 기록합니다.
-- 경로를 더하거나 바꾸면 `src/staticPages.ts` 도 같이 고칩니다. 빌드가 그 목록의 주소마다 html 을 만들고, 빠진 경로는 `src/staticPages.test.ts` 가 잡습니다.
+- 경로를 더하거나 바꾸면 `src/staticPages.ts` 도 같이 고칩니다. 빌드가 그 목록의 주소마다 html 을 만들고 `dist/routes.json`(주간 링크 점검용 주소 목록)에도 적습니다. 빠진 경로는 `src/staticPages.test.ts` 가 잡습니다.
 - 기능과 구조 문서는 docs 폴더에 있습니다. 화면이나 저장 항목이나 자료 규칙을 바꾸면 같은 커밋에서 docs 의 해당 문서도 고칩니다.
 
 - 계정별 로컬 저장 키에는 서버에서 검증한 사용자 ID를 사용합니다. 비로그인 기록 및 연결 메타데이터는 서버 기록에 섞지 않습니다.

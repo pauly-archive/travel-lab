@@ -46,6 +46,7 @@ npm run check
 
 - pauly-api 저장소의 Monitor 워크플로가 6시간마다 이 사이트의 첫 HTML 과 화면 스크립트와 세계유산과 도시 관광지 자료 파일과 서비스 목록 페이지와 공개 여행 일정 경로를 확인합니다
 - 실패하면 pauly-api 저장소에 monitor 라벨 이슈가 열립니다
+- 빌드가 https://pauly-archive.github.io/travel-lab/routes.json 에 200 이어야 하는 주소 목록을 올립니다. pauly-api 의 주간 링크 점검이 이 목록을 읽어 씁니다. 새 경로를 만들면 `src/staticPages.ts` 에 넣으면 목록에도 들어갑니다
 
 ## 문제가 생겼을 때
 
