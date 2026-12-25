@@ -4,6 +4,8 @@ import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { ExplorePage } from './ExplorePage';
 import { StoragePage } from './StoragePage';
+import { CostEditor, currencySuggestions, PlanBudget } from './PlanBudget';
+import { currencyCode, formatAmounts, formatMoney, parseCost, planTotals, withCost } from './budget';
 import { TravelMap } from './TravelMap';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
@@ -143,6 +145,8 @@ function TripForm({ initial, onSave }: { initial?: Trip; onSave: (t: Trip) => vo
       currencyName: currencyName.trim(),
       rate: r,
       budget: b,
+      // 직접 넣은 통화별 환율은 고치기 화면에 없으므로 그대로 둡니다
+      ...(initial?.rates ? { rates: initial.rates } : {}),
       stops: clamp(initial?.stops ?? []),
       expenses: clamp(initial?.expenses ?? []),
       journal: clamp(initial?.journal ?? []),
@@ -283,12 +287,23 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
   const [title, setTitle] = useState('');
   const [kind, setKind] = useState<Kind>('관광');
   const [memo, setMemo] = useState('');
+  const [costAmount, setCostAmount] = useState('');
+  const [costCurrency, setCostCurrency] = useState(() => currencyCode(t.currencyName) ?? 'KRW');
+  const [err, setErr] = useState('');
+  const [editing, setEditing] = useState<string | null>(null);
+  const suggestions = currencySuggestions(t);
+  const dayCosts = new Map(planTotals(t).byDay.map((g) => [g.key, g.amounts]));
+  const order = planTotals(t).currencies;
   const add = () => {
-    if (!title.trim()) return;
-    update({ stops: [...t.stops, { id: newId(), day, time, title: title.trim(), kind, memo: memo.trim() }] });
+    if (!title.trim()) return setErr('갈 곳이나 할 일을 적어 주세요.');
+    const c = parseCost(costAmount, costCurrency);
+    if ('error' in c) return setErr(c.error);
+    update({ stops: [...t.stops, { id: newId(), day, time, title: title.trim(), kind, memo: memo.trim(), ...(c.cost ? { cost: c.cost } : {}) }] });
     setTitle('');
     setMemo('');
     setTime('');
+    setCostAmount('');
+    setErr('');
   };
   const route = days.map((_,i) => t.stops.filter(s=>s.day===i && s.location).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(s=>({id:s.id,name:s.title,lat:s.location!.lat,lng:s.location!.lng})));
   return (
@@ -310,6 +325,23 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
         <Field label="메모 (선택)">
           <input className="input" value={memo} onChange={(e) => setMemo(e.target.value)} />
         </Field>
+        <Field label="예상 비용 (선택)">
+          <input className="input" inputMode="decimal" value={costAmount} onChange={(e) => setCostAmount(e.target.value)} placeholder="예: 1500" />
+        </Field>
+        <Field label="통화 코드">
+          <input className="input uppercase" maxLength={3} autoCapitalize="characters" autoComplete="off" list="plan-currencies" value={costCurrency} onChange={(e) => setCostCurrency(e.target.value)} />
+        </Field>
+        <datalist id="plan-currencies">
+          {suggestions.map((c) => (
+            <option key={c} value={c} />
+          ))}
+        </datalist>
+        <p className="faint self-end text-xs">KRW, JPY, EUR 같은 세 글자 코드로 적습니다. 원화 합계에 쓰는 환율은 예산 탭에서 직접 넣습니다.</p>
+        {err ? (
+          <p className="text-sm text-[var(--bad)] sm:col-span-3" role="alert">
+            {err}
+          </p>
+        ) : null}
         <div className="sm:col-span-3">
           <button type="button" className="btn btn-primary" onClick={add}>
             일정 추가
@@ -319,7 +351,7 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
       {days.map((d, i) => {
         const items = t.stops.filter((s) => s.day === i).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
         return (
-          <Section key={d} title={dayLabel(days, i)}>
+          <Section key={d} title={dayLabel(days, i)} aside={dayCosts.has(i) ? <span className="faint text-xs">예상 {formatAmounts(dayCosts.get(i)!, order)}</span> : undefined}>
             {items.length === 0 ? (
               <p className="faint text-sm">일정이 없습니다.</p>
             ) : (
@@ -334,12 +366,28 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
                       {s.location ? <a className="link text-xs ml-2" href={s.location.source} target="_blank" rel="noreferrer">장소 출처</a> : null}
                       {s.source ? <a className="link text-xs ml-2" href={s.source} target="_blank" rel="noreferrer">일정 출처</a> : null}
                     </span>
+                    {s.cost ? <span className="text-xs tabular-nums">예상 {formatMoney(s.cost.amount, s.cost.currency)}</span> : null}
+                    <button type="button" id={`cost-${s.id}`} className="btn btn-sm" aria-expanded={editing === s.id} aria-label={`비용 ${s.cost ? '고치기' : '넣기'}, ${s.title}`} onClick={() => setEditing(editing === s.id ? null : s.id)}>
+                      비용
+                    </button>
                     <a className="link text-xs" href={mapLink(s.location ? s.location.lat+','+s.location.lng : `${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
                       지도
                     </a>
-                    <button type="button" className="btn btn-sm" onClick={() => update({ stops: t.stops.filter((x) => x.id !== s.id) })}>
+                    <button type="button" className="btn btn-sm" aria-label={`지우기, ${s.title}`} onClick={() => update({ stops: t.stops.filter((x) => x.id !== s.id) })}>
                       지우기
                     </button>
+                    {editing === s.id ? (
+                      <CostEditor
+                        stop={s}
+                        defaultCurrency={currencyCode(t.currencyName) ?? 'KRW'}
+                        suggestions={suggestions}
+                        onSave={(cost) => update({ stops: t.stops.map((x) => (x.id === s.id ? withCost(x, cost) : x)) })}
+                        onClose={() => {
+                          setEditing(null);
+                          setTimeout(() => document.getElementById(`cost-${s.id}`)?.focus(), 0);
+                        }}
+                      />
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -395,6 +443,8 @@ function MoneyTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Pa
   };
   return (
     <>
+      <PlanBudget t={t} days={days} update={update} />
+      <Section title="지출">
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="panel p-3">
           <p className="faint text-xs">원화 지출</p>
@@ -436,6 +486,7 @@ function MoneyTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Pa
           </button>
         </div>
       </div>
+      </Section>
       {t.expenses.length ? (
         <>
           <Section title="종류별 (원화)">

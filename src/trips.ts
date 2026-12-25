@@ -8,6 +8,12 @@ import { isArrayOf, isNum, isObj, isStr } from './store';
 export const KINDS = ['관광', '식당', '숙소', '이동', '기타'] as const;
 export type Kind = (typeof KINDS)[number];
 
+/** 일정 항목의 예상 비용. 통화는 ISO 4217 세 글자 코드이고 원화는 KRW 입니다 */
+export interface Cost {
+  amount: number;
+  currency: string;
+}
+
 export interface Stop {
   id: string;
   day: number;
@@ -17,6 +23,8 @@ export interface Stop {
   memo: string;
   location?: { lat: number; lng: number; source: string };
   source?: string;
+  /** 선택 항목. 예전 일정에는 없습니다 */
+  cost?: Cost;
 }
 
 export interface Expense {
@@ -46,15 +54,22 @@ export interface Trip {
   /** 여행지 통화 1단위가 몇 원인지. 사용자가 적은 값 */
   rate: number | null;
   budget: number | null;
+  /** 사용자가 직접 넣은 통화별 환율. 통화 1단위가 몇 원인지. 여행지 통화는 rate 를 씁니다. 선택 항목입니다 */
+  rates?: Record<string, number>;
   stops: Stop[];
   expenses: Expense[];
   journal: Journal[];
 }
 
 const isKind = (x: unknown): x is Kind => (KINDS as readonly unknown[]).includes(x);
+const CODE = /^[A-Z]{3}$/;
+// 저장된 값은 브라우저마다 다른 통화 목록이 아니라 모양만 봅니다. 틀린 값 하나가 여행 목록 전체를 버리게 하지 않도록 화면에서 넣는 값과 같은 규칙만 씁니다
+const isCost = (x: unknown): x is Cost => isObj(x) && isNum(x.amount) && x.amount >= 0 && isStr(x.currency) && CODE.test(x.currency);
+const isRates = (x: unknown): x is Record<string, number> => isObj(x) && Object.entries(x).every(([k, v]) => CODE.test(k) && isNum(v) && v > 0);
 const isStop = (x: unknown): x is Stop => isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.time) && isStr(x.title) && isKind(x.kind) && isStr(x.memo)
   && (x.location === undefined || (isObj(x.location) && isNum(x.location.lat) && Math.abs(x.location.lat) <= 90 && isNum(x.location.lng) && Math.abs(x.location.lng) <= 180 && isStr(x.location.source) && /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(x.location.source)))
-  && (x.source === undefined || (isStr(x.source) && /^https:\/\//.test(x.source)));
+  && (x.source === undefined || (isStr(x.source) && /^https:\/\//.test(x.source)))
+  && (x.cost === undefined || isCost(x.cost));
 const isExpense = (x: unknown): x is Expense =>
   isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.label) && isNum(x.amount) && (x.currency === 'local' || x.currency === 'home') && isKind(x.kind);
 const isJournal = (x: unknown): x is Journal => isObj(x) && isStr(x.id) && isNum(x.day) && isStr(x.text);
@@ -70,6 +85,7 @@ export const isTrip = (x: unknown): x is Trip =>
   isStr(x.currencyName) &&
   isNumOrNull(x.rate) &&
   isNumOrNull(x.budget) &&
+  (x.rates === undefined || isRates(x.rates)) &&
   isArrayOf(isStop)(x.stops) &&
   isArrayOf(isExpense)(x.expenses) &&
   isArrayOf(isJournal)(x.journal);
