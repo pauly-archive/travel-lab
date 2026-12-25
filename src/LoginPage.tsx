@@ -19,7 +19,7 @@ const STATUS: Record<string, string> = {
   syncing: '동기화 중입니다.',
   pending: '이 브라우저에 저장했습니다. 서버 동기화를 기다립니다.',
   synced: '동기화되어 있습니다. 기록이 바뀌면 몇 초 뒤 자동으로 올립니다.',
-  reconnect: '로그인이 만료되었습니다. 아래 버튼으로 다시 연결해 주세요.',
+  reconnect: '로그인이 풀렸습니다. 아래 버튼으로 다시 연결해 주세요.',
   error: '동기화하지 못했습니다.',
   conflict: '기록 충돌을 확인해 주세요.',
 };
@@ -48,6 +48,7 @@ function GoogleBox() {
           <p className="faint mt-1 text-xs">
             {STATUS[status] ?? ''} {lastSyncedAt ? `마지막 동기화 ${new Date(lastSyncedAt).toLocaleString('ko-KR')}` : ''}
           </p>
+          <p className="faint mt-1 text-xs">로그인은 이 탭에서만 유지됩니다. 로그인하고 1시간이 지나거나 탭을 닫으면 풀리고, 자동으로 다시 로그인하지 않습니다. 기록은 이 브라우저에 그대로 남습니다.</p>
           <div className="mt-3 flex gap-2">
             <button type="button" className="btn btn-sm" disabled={status === 'syncing' || status === 'reconnect'} onClick={() => void syncNow()}>
               지금 동기화

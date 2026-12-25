@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { APP, PREFIX, recordPrefix, save, selectOwner, exportAll, importAll } from './store';
-import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, syncNow, withdraw, writeRemote } from './sync';
+import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const jwt = (id: string, exp = Math.floor(Date.now() / 1000) + 3600) => `h.${b64({ exp, email: id + '@example.com', name: id, sub: id })}.s`;
@@ -31,6 +31,7 @@ function fakeServer() {
 
 describe('계정별 동기화', () => {
   beforeEach(() => { disconnect(); localStorage.clear(); sessionStorage.clear(); });
+  afterEach(() => { vi.restoreAllMocks(); delete window.google; });
   it('로그인 없이 기록을 서버에 보내지 않습니다', async () => {
     const s = fakeServer(); save('list', [1]); await syncNow(s.f); expect(s.calls).toEqual([]);
   });
@@ -162,12 +163,27 @@ describe('계정별 동기화', () => {
     expect(snapshot()).toEqual({ list: ['b'] });
     expect(server.get('a')?.value.data).toEqual({ list: ['a'] });
   });
-  it('자동 재인증은 이전과 다른 계정을 활성화하지 않습니다', async () => {
-    const server = fakeServer();
-    await connect(jwt('a'), server.f);
-    await connect(jwt('b'), server.f, 'a');
-    expect(recordPrefix()).toBe(PREFIX + 'account:a:');
-    expect(server.get('b')).toBeUndefined();
+  it('토큰이 없을 때 포커스나 화면 복귀로 Google 로그인을 부르지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    sessionStorage.clear(); reloadAccount();
+    expect(getCloud().status).toBe('reconnect');
+    // 예전 코드는 이 상태에서 탭으로 돌아오면 Google One Tap 자동 선택으로 다시 로그인했습니다
+    const gsi = { initialize: vi.fn(), prompt: vi.fn(), renderButton: vi.fn(), disableAutoSelect: vi.fn() };
+    window.google = { accounts: { id: gsi } };
+    const appended = vi.spyOn(document.head, 'appendChild');
+    const net = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    const stop = startAutoSync(0);
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('focus'));
+    save('list', [1]);
+    await new Promise((r) => setTimeout(r, 20));
+    stop();
+    expect(gsi.initialize).not.toHaveBeenCalled();
+    expect(gsi.prompt).not.toHaveBeenCalled();
+    expect(appended.mock.calls.some(([n]) => n instanceof HTMLScriptElement && n.src.includes('accounts.google.com'))).toBe(false);
+    expect(net).not.toHaveBeenCalled();
+    expect(getCloud().status).toBe('reconnect');
+    expect(document.cookie).toBe('');
   });
-
 });
