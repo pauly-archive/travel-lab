@@ -1,8 +1,7 @@
 /**
  * 브라우저 LocalStorage 저장 도구
  *
- * 사용자의 기록은 이 브라우저에만 저장합니다. 서버로 보내지 않습니다.
- * 공통 백엔드(pauly-api)가 준비되면 같은 자료 모양으로 동기화할 수 있게 키마다 버전을 둡니다.
+ * 사용자의 기록은 먼저 이 브라우저에 저장합니다. 로그인했을 때만 src/sync.ts 가 공통 백엔드(pauly-api)와 맞춥니다.
  */
 import { useEffect, useState, type SetStateAction } from 'react';
 
@@ -27,7 +26,9 @@ export function owner(): string | null {
   } catch { return null; }
 }
 export const recordPrefix = (id: string | null = owner()) => id ? PREFIX + 'account:' + encodeURIComponent(id) + ':' : PREFIX;
-const reserved = (key: string) => key.includes(':') || ['theme', 'cloud', 'sync-meta', 'conflict-backup', '__proto__', 'constructor', 'prototype'].includes(key);
+/** 기록이 아닌 키입니다. 서버에 올리지 않고 내보내거나 가져오지 않습니다. active-owner 는 로그인 전 공간과 같은 접두사에 있어 함께 거릅니다 */
+const RESERVED = ['theme', 'cloud', 'sync-meta', 'conflict-backup', 'active-owner', '__proto__', 'constructor', 'prototype'];
+export const isReserved = (key: string) => key.includes(':') || RESERVED.includes(key);
 export function selectOwner(id: string | null) {
   sessionStorage.removeItem(OWNER_KEY);
   if (id) localStorage.setItem(OWNER_KEY, id);
@@ -41,7 +42,7 @@ export function records(id: string | null = owner()): Record<string, unknown> {
     const k = localStorage.key(i);
     if (!k?.startsWith(prefix)) continue;
     const name = k.slice(prefix.length);
-    if (reserved(name)) continue;
+    if (isReserved(name)) continue;
     try { out[name] = JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { /* 읽지 못한 자료는 유지합니다. */ }
   }
   return out;
@@ -71,9 +72,9 @@ export function replaceLocal(data: Record<string, unknown>, keep: Set<string> = 
   const prefix = recordPrefix();
   const old = records();
   try {
-    for (const [k, v] of Object.entries(data)) if (!reserved(k) && !keep.has(k)) localStorage.setItem(prefix + k, JSON.stringify(v));
+    for (const [k, v] of Object.entries(data)) if (!isReserved(k) && !keep.has(k)) localStorage.setItem(prefix + k, JSON.stringify(v));
   } catch (e) {
-    for (const k of Object.keys(data)) if (!(k in old) && !reserved(k)) localStorage.removeItem(prefix + k);
+    for (const k of Object.keys(data)) if (!(k in old) && !isReserved(k)) localStorage.removeItem(prefix + k);
     for (const [k, v] of Object.entries(old)) localStorage.setItem(prefix + k, JSON.stringify(v));
     throw e;
   }
@@ -109,16 +110,9 @@ export function useStored<T>(key: string, fallback: T, isValid: (x: unknown) => 
   return [entry.scope === recordPrefix() ? entry.value : load(key, fallback, isValid), setValue] as const;
 }
 export const newId = () => crypto.randomUUID();
-export function exportAll(): string {
-  return JSON.stringify({ app: APP, exportedAt: new Date().toISOString(), data: records() }, null, 2);
-}
-export function importAll(text: string): number {
-  const parsed = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
-  if (parsed.app !== APP || !isObj(parsed.data)) throw new Error('다른 앱의 파일입니다.');
-  const valid = Object.entries(parsed.data).filter(([k]) => !reserved(k));
-  replaceLocal({ ...records(), ...Object.fromEntries(valid) });
-  window.dispatchEvent(new CustomEvent(CHANGED, { detail: 'import' }));
-  return valid.length;
+/** 기록 전체를 바꾼 뒤 자동 동기화가 알 수 있게 바뀜을 알립니다. 내보내기와 가져오기는 src/backup.ts 에 있습니다 */
+export function markChanged(detail: string) {
+  window.dispatchEvent(new CustomEvent(CHANGED, { detail }));
 }
 
 export const isArrayOf =

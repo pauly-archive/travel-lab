@@ -44,11 +44,13 @@ flowchart LR
 | `src/trips.ts` | 여행 자료 모양 검사와 날짜 목록과 예산 합계와 지도 검색 링크 |
 | `src/calendar.ts` | 출발까지 남은 날 계산과 iCalendar 파일 만들기 |
 | `src/catalog.ts` | 추천 일정과 장소 자료 검사와 합치기와 가까운 순서로 날짜 나누기 |
-| `src/store.ts` | 브라우저 저장과 계정별 공간과 내보내기와 불러오기 |
+| `src/store.ts` | 브라우저 저장과 계정별 공간 |
+| `src/common.ts` | pauly-archive 앱 공통 백업 형식. 다른 앱과 같은 모양을 씁니다 |
+| `src/backup.ts` | 기록 파일 내보내기와 가져오기와 충돌 사본 파일 |
 | `src/sync.ts` | Google 로그인과 pauly-api 동기화와 충돌 처리와 탈퇴 |
 | `src/LoginPage.tsx` | 로그인과 동기화 상태와 충돌 선택과 탈퇴 화면 |
 | `src/policy.ts` | 이메일 가입 입력 규칙. 서버 연결 전이라 안내에만 씁니다 |
-| `src/Layout.tsx` | 머리글과 메뉴와 테마와 기록 내보내기 |
+| `src/Layout.tsx` | 머리글과 메뉴와 테마와 기록 내보내기와 가져오기 |
 | `src/ui.tsx` | 공통 화면 부품 |
 | `src/data/catalog.json` | 앱에 들어 있는 추천 일정 22개 |
 | `public/data/places.json` | 세계유산 장소 목록 |
@@ -70,8 +72,8 @@ flowchart LR
 | `travel-lab:theme` | 테마 | 올리지 않음 |
 | `travel-lab:cloud` | 로그인 연결 정보 | 올리지 않음 |
 | `travel-lab:sync-meta` | 마지막으로 맞춘 버전과 지문 | 올리지 않음 |
-| `travel-lab:conflict-backup` | 충돌 때 고르지 않은 쪽 기록 | 올리지 않음 |
-| `travel-lab:active-owner` | 지금 로그인한 내부 사용자 ID | 올리지 않음 |
+| `travel-lab:conflict-backup` | 충돌 때 고르지 않은 쪽 기록이나 파일을 가져오기 전 기록. 공통 백업 형식(kind 는 conflict-backup)이고 한 칸만 둡니다 | 올리지 않음 |
+| `travel-lab:active-owner` | 지금 로그인한 내부 사용자 ID. 로그인 전 공간과 접두사가 같아 기록에서 거릅니다 | 올리지 않음 |
 
 - 로그인하면 기록 키 앞에 `travel-lab:account:<내부 ID>:` 가 붙어 계정마다 따로 저장합니다
 - 로그인하지 않은 기록은 사용자가 가져오기를 눌렀을 때만 계정 공간으로 복사합니다

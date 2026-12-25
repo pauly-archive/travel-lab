@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { cn } from './ui';
-import { exportAll, importAll } from './store';
+import { downloadText, exportFile, importAll } from './backup';
 
 export interface NavItem {
   to: string;
@@ -26,21 +26,21 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
   }, [theme]);
 
   const download = () => {
-    const blob = new Blob([exportAll()], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `travel-lab-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadText(exportFile());
+    setMsg('지금 보고 있는 기록을 파일로 내보냈습니다.');
   };
-  const upload = async (file: File) => {
+  const upload = async (input: HTMLInputElement) => {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    let text = '';
     try {
-      const n = importAll(await file.text());
-      setMsg(`${n}개 항목을 불러왔습니다. 화면을 새로 고칩니다.`);
-      setTimeout(() => location.reload(), 800);
+      text = await file.text();
     } catch {
-      setMsg('이 앱에서 내보낸 파일이 아니라서 불러오지 못했습니다.');
+      setMsg('파일을 읽지 못했습니다.');
+      return;
     }
+    setMsg(importAll(text).message);
   };
 
   return (
@@ -87,10 +87,10 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
               기록 내보내기
             </button>
             <label className="btn btn-sm cursor-pointer">
-              기록 불러오기
-              <input type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])} />
+              기록 가져오기
+              <input type="file" accept="application/json,.json" className="hidden" onChange={(e) => void upload(e.currentTarget)} />
             </label>
-            {msg ? <span>{msg}</span> : null}
+            <span role="status" aria-live="polite">{msg}</span>
           </div>
           <p>
             개인 학습용 비영리 프로젝트입니다. <a className="link" href="https://github.com/pauly-archive/travel-lab">소스 코드</a>

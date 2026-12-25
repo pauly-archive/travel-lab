@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { APP, PREFIX, recordPrefix, save, selectOwner, exportAll, importAll } from './store';
+import { APP, PREFIX, recordPrefix, save, selectOwner } from './store';
+import { exportAll, importAll } from './backup';
 import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -86,9 +87,10 @@ describe('계정별 동기화', () => {
     expect(s.get('a')).toBeUndefined(); expect(localStorage.getItem(prefix + 'list')).toBeNull(); expect(snapshot()).toEqual({ guest: [1] });
   });
   it('내보내기는 현재 계정의 기록과 올바른 앱 ID만 담습니다', () => {
-    selectOwner('a'); save('list', [1]); selectOwner('b'); save('list', [2]);
-    const text = exportAll(); expect(JSON.parse(text)).toMatchObject({ app: APP, data: { list: [2] } });
-    expect(importAll(text)).toBe(1); expect(localStorage.getItem(PREFIX + 'account:a:list')).toBe('[1]');
+    const trip = (id: string) => ({ id, title: id, place: '', start: '2026-12-30', end: '2026-12-31', currencyName: '', rate: null, budget: null, stops: [], expenses: [], journal: [] });
+    selectOwner('a'); save('trips', [trip('a')]); selectOwner('b'); save('trips', [trip('b')]);
+    const text = exportAll(); expect(JSON.parse(text)).toMatchObject({ format: 'pauly-archive-backup', app: APP, kind: 'export', data: { trips: [trip('b')] } });
+    expect(importAll(text, () => true)).toMatchObject({ ok: true, trips: 1 }); expect(localStorage.getItem(PREFIX + 'account:a:trips')).toBe(JSON.stringify([trip('a')]));
     expect(planSync({ list: [3] }, { version: 5, data: { list: [4] } }, 3).action).toBe('conflict');
   });
 
