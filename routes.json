@@ -1,0 +1,13 @@
+{
+  "app": "travel-lab",
+  "routes": [
+    "",
+    "about",
+    "archive/",
+    "login",
+    "new",
+    "storage",
+    "sync",
+    "trips"
+  ]
+}
