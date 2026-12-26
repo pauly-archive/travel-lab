@@ -6,7 +6,7 @@ import { ExplorePage } from './ExplorePage';
 import { StoragePage } from './StoragePage';
 import { CostEditor, currencySuggestions, PlanBudget } from './PlanBudget';
 import { currencyCode, formatAmounts, formatMoney, parseCost, planTotals, withCost } from './budget';
-import { TravelMap } from './TravelMap';
+import { TripMapView } from './TripMapView';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
 import { icsFileName, localDate, statusLabel, tripStatus, tripToIcs } from './calendar';
@@ -195,7 +195,7 @@ function TripForm({ initial, onSave }: { initial?: Trip; onSave: (t: Trip) => vo
   );
 }
 
-type TabKey = 'plan' | 'places' | 'money' | 'journal';
+type TabKey = 'plan' | 'map' | 'places' | 'money' | 'journal';
 
 function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip) => void; remove: (id: string) => void }) {
   const { id } = useParams();
@@ -254,12 +254,14 @@ function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip
         onChange={setTab}
         tabs={[
           { value: 'plan', label: '일정' },
+          { value: 'map', label: '지도' },
           { value: 'places', label: '장소' },
           { value: 'money', label: '예산' },
           { value: 'journal', label: '기록' },
         ]}
       />
-      {tab === 'plan' ? <PlanTab t={t} days={days} update={update} /> : null}
+      {tab === 'plan' ? <PlanTab t={t} days={days} update={update} onShowMap={() => setTab('map')} /> : null}
+      {tab === 'map' ? <TripMapView t={t} days={days} /> : null}
       {tab === 'places' ? <PlacesTab t={t} days={days} /> : null}
       {tab === 'money' ? <MoneyTab t={t} days={days} update={update} /> : null}
       {tab === 'journal' ? <JournalTab t={t} days={days} update={update} /> : null}
@@ -281,7 +283,7 @@ function DaySelect({ days, value, onChange }: { days: string[]; value: number; o
   );
 }
 
-function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Partial<Trip>) => void }) {
+function PlanTab({ t, days, update, onShowMap }: { t: Trip; days: string[]; update: (p: Partial<Trip>) => void; onShowMap: () => void }) {
   const [day, setDay] = useState(0);
   const [time, setTime] = useState('');
   const [title, setTitle] = useState('');
@@ -305,10 +307,18 @@ function PlanTab({ t, days, update }: { t: Trip; days: string[]; update: (p: Par
     setCostAmount('');
     setErr('');
   };
-  const route = days.map((_,i) => t.stops.filter(s=>s.day===i && s.location).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(s=>({id:s.id,name:s.title,lat:s.location!.lat,lng:s.location!.lng})));
+  const located = t.stops.filter((s) => s.location).length;
   return (
     <>
-      {route.flat().length ? <Section title="일정 지도"><TravelMap places={route.flat()} route={route}/><p className="faint text-xs mt-2">좌표가 확인된 {route.flat().length}곳을 표시합니다. 나머지 장소는 아래 목록에서 확인합니다.</p></Section> : null}
+      {located ? (
+        <p className="muted text-sm">
+          좌표가 있는 일정 {located}곳은{' '}
+          <button type="button" className="link" onClick={onShowMap}>
+            지도 탭
+          </button>
+          에서 날짜별 번호와 선으로 봅니다.
+        </p>
+      ) : null}
       <div className="panel grid gap-3 p-3 sm:grid-cols-[auto_auto_1fr] mt-4">
         <Field label="날짜">
           <DaySelect days={days} value={day} onChange={setDay} />

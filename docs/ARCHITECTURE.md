@@ -40,7 +40,9 @@ flowchart LR
 | `src/main.tsx` | 앱 시작과 라우터 연결 |
 | `src/App.tsx` | 경로와 내 여행과 새 여행과 여행 상세 탭과 안내 화면 |
 | `src/ExplorePage.tsx` | 여행지 둘러보기와 장소 고르기와 추천 일정 저장 |
-| `src/TravelMap.tsx` | Leaflet 지도와 날짜별 직선 연결 |
+| `src/TravelMap.tsx` | Leaflet 지도와 날짜별 직선 연결과 OpenStreetMap 저작권 표시 |
+| `src/tripMap.ts` | 일정 지도 자료: 날짜별 방문 순서 번호와 위치 없음 목록 |
+| `src/TripMapView.tsx` | 여행 상세의 지도 탭 |
 | `src/trips.ts` | 여행 자료 모양 검사와 날짜 목록과 예산 합계와 지도 검색 링크 |
 | `src/budget.ts` | 일정 예상 비용의 통화별, 날짜별, 분류별 합계와 직접 넣은 환율 |
 | `src/PlanBudget.tsx` | 예산 탭의 일정 예상 비용 구역과 일정 항목의 비용 고치기 칸 |
@@ -100,5 +102,5 @@ flowchart LR
 - 환율과 입장료와 영업시간은 바뀌는 사실이라 앱이 받아 오거나 지어 넣지 않습니다
 - 일정을 날짜로 나눌 때 직선 거리만 보고 이동 시간은 계산하지 않는다고 화면에 밝힙니다
 - 캘린더 파일은 시간대 차이로 날짜가 밀리지 않도록 하루 종일 일정만 만듭니다
-- 지도 타일은 OpenStreetMap 타일 이용 정책을 따르며 미리 받아 두지 않습니다
+- 지도 타일은 OpenStreetMap 타일 이용 정책을 따르며 미리 받아 두지 않습니다. 확인한 조건과 출처는 FEATURES.md 의 일정 지도에 적습니다
 - 로그인 토큰은 탭 저장소 sessionStorage 에만 두고 Google 쿠키로 자동 다시 로그인하지 않습니다. 로그인은 탭 세션의 1시간까지만입니다

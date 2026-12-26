@@ -15,7 +15,7 @@
 
 - 여행을 만들고 날짜별 일정을 적습니다
 - 관광지와 식당과 숙소를 종류별로 모아 봅니다
-- 도시 관광지 목록과 저장된 일정의 좌표를 Leaflet과 OpenStreetMap 도로 지도에 표시합니다
+- 도시 관광지 목록과 저장된 일정의 좌표를 Leaflet과 OpenStreetMap 도로 지도에 표시합니다. 여행 상세의 지도 탭(`src/TripMapView.tsx`, `src/tripMap.ts`)은 날짜별 방문 순서 번호와 점선과 위치 없음 목록을 보여 줍니다
 - 지출을 여행지 통화나 원화로 적고 합계를 봅니다
 - 일정 항목의 예상 비용(선택 항목 `cost: { amount, currency }`, 통화는 세 글자 코드)과 날짜별, 분류별, 통화별 합계(`src/budget.ts`, `src/PlanBudget.tsx`). 원화 합계는 직접 넣은 환율(여행지 통화는 `rate`, 다른 통화는 `rates`)로만 냅니다
 - 날짜별 여행 기록을 남깁니다
