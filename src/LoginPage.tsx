@@ -49,7 +49,7 @@ function GoogleBox() {
             {name ? `${name}, ` : ''}
             {email} 계정으로 연결되어 있습니다.
           </p>
-          <p className="faint mt-1 text-xs">
+          <p className="faint mt-1 text-xs" role="status" aria-live="polite">
             {STATUS[status] ?? ''} {lastSyncedAt ? `마지막 동기화 ${new Date(lastSyncedAt).toLocaleString('ko-KR')}` : ''}
           </p>
           <p className="faint mt-1 text-xs">로그인은 이 탭에서만 유지됩니다. 로그인하고 1시간이 지나거나 탭을 닫으면 풀리고, 자동으로 다시 로그인하지 않습니다. 기록은 이 브라우저에 그대로 남습니다.</p>
@@ -90,7 +90,7 @@ function GoogleBox() {
           기록은 pauly-archive 공통 서버에 저장됩니다. 서버는 구글이 주는 사용자 고유 번호만 저장하고 이메일과 이름은 저장하지 않습니다. 이메일과 이름은 이 브라우저 화면에 보여 주는 데에만 씁니다.
         </p>
       ) : null}
-      {error ? <p className="mt-2 text-sm text-[var(--bad)]">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-[var(--bad)]" role="alert">{error}</p> : null}
       {loadErr ? <p className="mt-2 text-sm text-[var(--bad)]">{loadErr}</p> : null}
     </Section>
   );
@@ -194,7 +194,7 @@ function WithdrawSection() {
         <button type="button" className="btn" disabled={busy} onClick={() => void run()}>
           {busy ? '처리 중' : '구글 연결 탈퇴'}
         </button>
-        {error ? <p className="text-sm text-[var(--bad)]">{error}</p> : null}
+        {error ? <p className="text-sm text-[var(--bad)]" role="alert">{error}</p> : null}
         <p className="faint text-xs">서버 주소: {API_BASE}</p>
       </div>
     </Section>

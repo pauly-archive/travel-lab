@@ -9,6 +9,7 @@ Travel Lab 의 기능과 구조와 백엔드 연동과 자료 출처와 운영 �
 | [BACKEND.md](BACKEND.md) | 공통 백엔드 pauly-api 와 로그인과 동기화와 공개 여행 일정 |
 | [DATA.md](DATA.md) | 세계유산과 도시 관광지와 추천 일정 자료의 출처와 갱신 방법 |
 | [OPERATIONS.md](OPERATIONS.md) | 개발 명령과 검사와 배포와 정기 수집과 장애 대응 |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | 접근성 점검 방법과 결과와 남은 일 |
 
 ## 다른 문서
 

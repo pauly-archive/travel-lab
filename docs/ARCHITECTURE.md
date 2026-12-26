@@ -58,7 +58,7 @@ flowchart LR
 | `src/statusLog.ts` | 최근 문제 기록. 앱 전체에 하나만 둡니다 |
 | `src/policy.ts` | 이메일 가입 입력 규칙. 서버 연결 전이라 안내에만 씁니다 |
 | `src/Layout.tsx` | 머리글과 메뉴와 테마와 기록 내보내기와 가져오기 |
-| `src/ui.tsx` | 공통 화면 부품 |
+| `src/ui.tsx` | 공통 화면 부품. 라디오 묶음 규칙의 선택 칩(Segmented)과 방향키로 옮기는 탭(Tabs, tabPanelProps) |
 | `src/data/catalog.json` | 앱에 들어 있는 추천 일정 22개 |
 | `public/data/places.json` | 세계유산 장소 목록 |
 | `public/data/destinations.json` | 주요 도시 관광지 목록 |

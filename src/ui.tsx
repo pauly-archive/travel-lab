@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 export function cn(...parts: (string | false | null | undefined)[]): string {
@@ -44,6 +44,19 @@ export function Segmented<T extends string | number>({
   label?: string;
   size?: 'sm' | 'md';
 }) {
+  // 라디오 묶음 규칙: Tab 으로는 고른 칸 하나에만 들어가고 방향키와 Home, End 로 옮기며 고릅니다
+  const enabled = options.filter((o) => !o.disabled);
+  const focusValue = enabled.some((o) => o.value === value) ? value : enabled[0]?.value;
+  const move = (e: KeyboardEvent<HTMLButtonElement>, from: T) => {
+    const i = enabled.findIndex((o) => o.value === from);
+    const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: enabled.length - 1 }[e.key];
+    if (next === undefined || !enabled.length) return;
+    e.preventDefault();
+    const target = enabled[(next + enabled.length) % enabled.length];
+    onChange(target.value);
+    const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="radio"]');
+    buttons?.[options.indexOf(target)]?.focus();
+  };
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1">
       {options.map((o) => (
@@ -52,11 +65,12 @@ export function Segmented<T extends string | number>({
           type="button"
           role="radio"
           aria-checked={o.value === value}
-          aria-pressed={o.value === value}
+          tabIndex={o.value === focusValue ? 0 : -1}
           title={o.title}
           disabled={o.disabled}
           className={cn('chip', size === 'sm' && 'min-h-7 px-1.5 text-xs', o.disabled && 'opacity-40')}
           onClick={() => onChange(o.value)}
+          onKeyDown={(e) => move(e, o.value)}
         >
           {o.label}
         </button>
@@ -148,24 +162,41 @@ export function TextLink({ to, children }: { to: string; children: ReactNode }) 
   );
 }
 
+/** 탭 목록. 탭 내용은 tabPanelProps 를 붙인 요소에 둡니다. 방향키와 Home, End 로 탭을 옮깁니다 */
 export function Tabs<T extends string>({
   value,
   tabs,
   onChange,
+  id = 'tabs',
+  label,
 }: {
   value: T;
   tabs: { value: T; label: string }[];
   onChange: (v: T) => void;
+  id?: string;
+  label?: string;
 }) {
+  const move = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    onChange(target.value);
+    document.getElementById(`${id}-tab-${target.value}`)?.focus();
+  };
   return (
-    <div role="tablist" className="mb-4 flex flex-wrap gap-x-1 border-b border-[var(--border)]">
-      {tabs.map((t) => (
+    <div role="tablist" aria-label={label} className="mb-4 flex flex-wrap gap-x-1 border-b border-[var(--border)]">
+      {tabs.map((t, i) => (
         <button
           key={t.value}
+          id={`${id}-tab-${t.value}`}
           role="tab"
           type="button"
           aria-selected={t.value === value}
+          aria-controls={`${id}-panel`}
+          tabIndex={t.value === value ? 0 : -1}
           onClick={() => onChange(t.value)}
+          onKeyDown={(e) => move(e, i)}
           className={cn(
             '-mb-px border-b-2 px-3 py-2 text-sm whitespace-nowrap',
             t.value === value
@@ -179,6 +210,9 @@ export function Tabs<T extends string>({
     </div>
   );
 }
+
+/** Tabs 와 짝을 이루는 탭 내용 영역의 속성 */
+export const tabPanelProps = (id: string, value: string) => ({ role: 'tabpanel', id: `${id}-panel`, 'aria-labelledby': `${id}-tab-${value}` }) as const;
 
 export type TagTone = 'sage' | 'sand' | 'sky' | 'clay' | 'lilac' | 'stone';
 

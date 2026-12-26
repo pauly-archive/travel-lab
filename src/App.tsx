@@ -10,7 +10,7 @@ import { TripMapView } from './TripMapView';
 import { startAutoSync } from './sync';
 import { isArrayOf, newId, useStored } from './store';
 import { icsFileName, localDate, statusLabel, tripStatus, tripToIcs } from './calendar';
-import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink } from './ui';
+import { Field, Note, PageHeader, Planned, Section, Segmented, Tabs, Tag, TextLink, tabPanelProps } from './ui';
 import { isTrip, KINDS, mapLink, totals, toHome, tripDays, won, type Kind, type Trip } from './trips';
 
 const NAV = [
@@ -40,7 +40,17 @@ export function App() {
         <Route path="/storage" element={<StoragePage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
-        <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/trips">내 여행으로</TextLink></p>} />
+        <Route
+          path="*"
+          element={
+            <>
+              <h1 className="page-title">없는 화면입니다</h1>
+              <p className="muted mt-2">
+                주소를 확인해 주세요. <TextLink to="/trips">내 여행으로</TextLink>
+              </p>
+            </>
+          }
+        />
       </Routes>
     </Layout>
   );
@@ -182,7 +192,7 @@ function TripForm({ initial, onSave }: { initial?: Trip; onSave: (t: Trip) => vo
         </Field>
       </div>
       <Note>환율은 이 앱이 가져오지 않습니다. 직접 확인한 값을 적어 주세요. 비워 두면 여행지 통화 지출은 원화로 합치지 않습니다.</Note>
-      {err ? <Note tone="warn">{err}</Note> : null}
+      <div role="alert">{err ? <Note tone="warn">{err}</Note> : null}</div>
       <div className="flex gap-2">
         <button type="button" className="btn btn-primary" onClick={submit}>
           저장
@@ -250,6 +260,8 @@ function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip
         }
       />
       <Tabs
+        id="trip"
+        label="여행 내용"
         value={tab}
         onChange={setTab}
         tabs={[
@@ -260,11 +272,13 @@ function TripDetail({ trips, onSave, remove }: { trips: Trip[]; onSave: (t: Trip
           { value: 'journal', label: '기록' },
         ]}
       />
+      <div {...tabPanelProps('trip', tab)}>
       {tab === 'plan' ? <PlanTab t={t} days={days} update={update} onShowMap={() => setTab('map')} /> : null}
       {tab === 'map' ? <TripMapView t={t} days={days} /> : null}
       {tab === 'places' ? <PlacesTab t={t} days={days} /> : null}
       {tab === 'money' ? <MoneyTab t={t} days={days} update={update} /> : null}
       {tab === 'journal' ? <JournalTab t={t} days={days} update={update} /> : null}
+      </div>
     </>
   );
 }
@@ -370,22 +384,25 @@ function PlanTab({ t, days, update, onShowMap }: { t: Trip; days: string[]; upda
                   <li key={s.id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
                     <span className="faint w-12">{s.time || '시간 미정'}</span>
                     <Tag tone={KIND_TONE[s.kind]}>{s.kind}</Tag>
-                    <span className="min-w-0 flex-1">
+                    {/* 좁은 화면에서는 이름 칸이 10rem 보다 좁아지지 않도록 비용과 버튼을 다음 줄로 넘깁니다 */}
+                    <span className="min-w-0 flex-1 basis-40">
                       {s.title}
                       {s.memo ? <span className="muted">, {s.memo}</span> : null}
                       {s.location ? <a className="link text-xs ml-2" href={s.location.source} target="_blank" rel="noreferrer">장소 출처</a> : null}
                       {s.source ? <a className="link text-xs ml-2" href={s.source} target="_blank" rel="noreferrer">일정 출처</a> : null}
                     </span>
+                    <span className="ml-auto flex items-center gap-2">
                     {s.cost ? <span className="text-xs tabular-nums">예상 {formatMoney(s.cost.amount, s.cost.currency)}</span> : null}
                     <button type="button" id={`cost-${s.id}`} className="btn btn-sm" aria-expanded={editing === s.id} aria-label={`비용 ${s.cost ? '고치기' : '넣기'}, ${s.title}`} onClick={() => setEditing(editing === s.id ? null : s.id)}>
                       비용
                     </button>
-                    <a className="link text-xs" href={mapLink(s.location ? s.location.lat+','+s.location.lng : `${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener">
+                    <a className="link text-xs" href={mapLink(s.location ? s.location.lat+','+s.location.lng : `${s.title} ${t.place}`)} target="_blank" rel="noreferrer noopener" aria-label={`지도 검색, ${s.title}`}>
                       지도
                     </a>
                     <button type="button" className="btn btn-sm" aria-label={`지우기, ${s.title}`} onClick={() => update({ stops: t.stops.filter((x) => x.id !== s.id) })}>
                       지우기
                     </button>
+                    </span>
                     {editing === s.id ? (
                       <CostEditor
                         stop={s}

@@ -33,6 +33,8 @@ export function TravelMap({ places, selected = [], onToggle, route = [], label =
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
   const last = useRef('');
+  // 키보드로 고른 표시는 다시 그린 뒤에도 초점을 받도록 장소 id 를 기억합니다
+  const refocus = useRef<string | null>(null);
   const [tileError, setTileError] = useState(false);
   useEffect(() => {
     if (!node.current) return;
@@ -72,8 +74,23 @@ export function TravelMap({ places, selected = [], onToggle, route = [], label =
       if (onToggle) marker.on('click', () => onToggle(p.id));
       marker.addTo(group);
       // 키보드로 닿는 표시에는 장소 이름을 붙이고, 닿지 않는 표시는 화면 낭독기에서 감춥니다
-      if (onToggle) marker.getElement()?.setAttribute('aria-label', tip.textContent);
-      else marker.getElement()?.setAttribute('aria-hidden', 'true');
+      const el = marker.getElement();
+      if (onToggle && el) {
+        // 이름은 장소 이름만, 선택 여부는 aria-pressed 로 알립니다
+        el.setAttribute('aria-label', p.description ?? p.name);
+        el.setAttribute('aria-pressed', String(active));
+        // Leaflet 은 팝업이 없는 표시에서 Enter 를 처리하지 않으므로 버튼처럼 Enter 와 Space 로 고르게 합니다
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          refocus.current = p.id;
+          onToggle(p.id);
+        });
+        if (refocus.current === p.id) {
+          refocus.current = null;
+          el.focus({ preventScroll: true });
+        }
+      } else el?.setAttribute('aria-hidden', 'true');
     }
     const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     for (const day of route) if (day.length > 1) L.polyline(day.map(p => L.latLng(p.lat, p.lng)), {color, dashArray: '6 6', weight: 2, interactive: false}).addTo(group);

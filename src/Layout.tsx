@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { cn } from './ui';
 import { BackupButtons } from './BackupButtons';
@@ -19,6 +19,18 @@ function applyTheme(t: Theme) {
 export function Layout({ title, nav, children, footer }: { title: string; nav: NavItem[]; children: ReactNode; footer?: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) as Theme) || 'system');
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  // 모바일 메뉴는 Esc 로 닫고 초점을 메뉴 버튼으로 돌립니다
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   useEffect(() => {
     localStorage.setItem(THEME_KEY, theme);
     applyTheme(theme);
@@ -26,12 +38,22 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        본문으로 건너뛰기
+      </a>
       <header className="border-b border-[var(--border)]">
         <div className="container-ml flex h-14 items-center gap-4">
           <NavLink to="/" className="font-semibold whitespace-nowrap">
             {title}
           </NavLink>
-          <nav className="hidden flex-1 gap-1 md:flex">
+          <nav className="hidden flex-1 gap-1 md:flex" aria-label="주 메뉴">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => cn('rounded-md px-2.5 py-1.5 text-sm', isActive ? 'font-medium text-[var(--fg)]' : 'text-[var(--fg-muted)] hover:text-[var(--fg)]')}>
                 {n.label}
@@ -44,12 +66,12 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
             <option value="light">라이트</option>
             <option value="dark">다크</option>
           </select>
-          <button type="button" className="btn btn-sm md:hidden" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <button ref={menuButton} type="button" className="btn btn-sm md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((o) => !o)}>
             메뉴
           </button>
         </div>
         {open ? (
-          <nav className="container-ml flex flex-col pb-2 md:hidden">
+          <nav id="mobile-nav" className="container-ml flex flex-col pb-2 md:hidden" aria-label="주 메뉴">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} onClick={() => setOpen(false)} className={({ isActive }) => cn('py-2 text-sm', isActive ? 'font-medium' : 'text-[var(--fg-muted)]')}>
                 {n.label}
@@ -58,7 +80,9 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
           </nav>
         ) : null}
       </header>
-      <main className="container-ml flex-1 py-6">{children}</main>
+      <main id="main" tabIndex={-1} className="container-ml flex-1 py-6">
+        {children}
+      </main>
       <footer className="border-t border-[var(--border)]">
         <div className="container-ml space-y-2 py-4 text-xs text-[var(--fg-faint)]">
           {footer}
