@@ -129,7 +129,7 @@ function SyncSection() {
           로그인과 로그아웃과 충돌 선택은 <TextLink to="/login">로그인 화면</TextLink>에서 합니다.
         </span>
       </div>
-      <p className="faint mt-1 text-xs">로그인은 그 탭에서 로그인하고 1시간까지 유지됩니다. 탭을 닫거나 1시간이 지나면 다시 연결해야 합니다.</p>
+      <p className="faint mt-1 text-xs">이 브라우저에서 최대 30일간 로그인을 유지합니다. 로그아웃하면 연결된 앱에서 함께 로그아웃합니다.</p>
     </Section>
   );
 }

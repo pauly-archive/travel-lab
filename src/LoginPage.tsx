@@ -52,7 +52,7 @@ function GoogleBox() {
           <p className="faint mt-1 text-xs" role="status" aria-live="polite">
             {STATUS[status] ?? ''} {lastSyncedAt ? `마지막 동기화 ${new Date(lastSyncedAt).toLocaleString('ko-KR')}` : ''}
           </p>
-          <p className="faint mt-1 text-xs">로그인은 이 탭에서만 유지됩니다. 로그인하고 1시간이 지나거나 탭을 닫으면 풀리고, 자동으로 다시 로그인하지 않습니다. 기록은 이 브라우저에 그대로 남습니다.</p>
+          <p className="faint mt-1 text-xs">이 브라우저에서 최대 30일간 로그인을 유지합니다. 로그아웃하면 연결된 앱에서 함께 로그아웃합니다.</p>
           <div className="mt-3 flex gap-2">
             <button type="button" className="btn btn-sm" disabled={status === 'syncing' || status === 'reconnect'} onClick={() => void syncNow()}>
               지금 동기화
