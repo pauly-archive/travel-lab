@@ -4,8 +4,8 @@ import { isTrip } from './trips';
 import { isArrayOf, load, save, selectOwner } from './store';
 import citySnapshot from '../public/data/destinations.json';
 import heritageSnapshot from '../public/data/places.json';
-it('22개 공식 관광 출처 기반 계획에서 선택한 여행지를 내 여행으로 복사합니다', () => {
-  expect(catalogue.length).toBe(22);
+it('27개 공식 관광 출처 기반 계획에서 선택한 여행지를 내 여행으로 복사합니다', () => {
+  expect(catalogue.length).toBe(27);
   expect(new Set(catalogue.map(p=>p.region)).size).toBe(7);
   const plan = catalogue[0];
   const trip = createTripFromPlan(plan,'2027-01-02',[[plan.days[0][0]],[],[]]);
@@ -76,9 +76,21 @@ it('기존 추천 일정의 다른 표제는 확인된 위키데이터 항목으
 
 it('확장 일정과 유효한 서버 일정은 함께 표시하고 잘못된 자료는 제외합니다', () => {
   expect(catalogue.every(isCataloguePlan)).toBe(true);
-  expect(new Set(catalogue.map(p => p.id)).size).toBe(22);
-  expect(mergeCatalogue(catalogue.slice(0,19))).toHaveLength(22);
+  expect(new Set(catalogue.map(p => p.id)).size).toBe(27);
+  expect(mergeCatalogue(catalogue.slice(0,19))).toHaveLength(27);
   expect(mergeCatalogue([{...catalogue[0], days: [null]}, {...catalogue[0], source: 'javascript:alert(1)'}])).toEqual(catalogue);
-  expect(mergeCatalogue([{...catalogue[0], id: 'more'}])).toHaveLength(23);
+  expect(mergeCatalogue([{...catalogue[0], id: 'more'}])).toHaveLength(28);
   for (const plan of catalogue) expect(isTrip(createTripFromPlan(plan,'2027-01-01'))).toBe(true);
+});
+
+it('아프리카와 아시아 새 일정은 공용 서버가 비어도 날짜와 통화를 보존합니다', () => {
+  for (const id of ['marrakesh','rabat','kigali','amman','jaipur']) {
+    const plan=mergeCatalogue([]).find(p=>p.id===id)!;
+    expect(isCataloguePlan(plan)).toBe(true);
+    const trip=createTripFromPlan(plan,'2027-01-31',plan.days);
+    expect(isTrip(trip)).toBe(true);
+    expect(trip.end).toBe('2027-02-01');
+    expect(trip.currencyName).toBe(plan.currency);
+    expect(trip.stops.every(s=>s.source===plan.source)).toBe(true);
+  }
 });

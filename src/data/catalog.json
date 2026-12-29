@@ -474,5 +474,103 @@
         "부르즈 할리파"
       ]
     ]
+  },
+  {
+    "id": "marrakesh",
+    "region": "아프리카",
+    "country": "모로코",
+    "city": "마라케시",
+    "currency": "MAD",
+    "title": "마라케시 2일",
+    "source": "https://www.visitmorocco.com/en/travel/marrakesh",
+    "days": [
+      [
+        "쿠투비아 모스크 외관",
+        "제마 엘프나 광장",
+        "메디나 수크"
+      ],
+      [
+        "마조렐 정원",
+        "엘 바디 궁전"
+      ]
+    ]
+  },
+  {
+    "id": "rabat",
+    "region": "아프리카",
+    "country": "모로코",
+    "city": "라바트",
+    "currency": "MAD",
+    "title": "라바트 2일",
+    "source": "https://www.visitmorocco.com/en/travel/rabat",
+    "days": [
+      [
+        "우다야 카스바",
+        "하산 탑"
+      ],
+      [
+        "라바트 고고학 박물관",
+        "셸라 유적"
+      ]
+    ]
+  },
+  {
+    "id": "kigali",
+    "region": "아프리카",
+    "country": "르완다",
+    "city": "키갈리",
+    "currency": "RWF",
+    "title": "키갈리 2일",
+    "source": "https://visitrwanda.com/meet-in-rwanda/kigali/",
+    "days": [
+      [
+        "키갈리 제노사이드 추모관",
+        "냐루겡게 도심"
+      ],
+      [
+        "냐루타라마 호수 산책"
+      ]
+    ]
+  },
+  {
+    "id": "amman",
+    "region": "아시아",
+    "country": "요르단",
+    "city": "암만",
+    "currency": "JOD",
+    "title": "암만 2일",
+    "source": "https://international.visitjordan.com/wheretogo/amman/",
+    "days": [
+      [
+        "암만 성채",
+        "헤라클레스 신전",
+        "우마이야 궁전"
+      ],
+      [
+        "로마 극장",
+        "요르단 민속 의상 박물관",
+        "레인보우 거리"
+      ]
+    ]
+  },
+  {
+    "id": "jaipur",
+    "region": "아시아",
+    "country": "인도",
+    "city": "자이푸르",
+    "currency": "INR",
+    "title": "자이푸르 2일",
+    "source": "https://www.incredibleindia.gov.in/en/trips/trip-listing/a-royal-jaipur-escapade",
+    "days": [
+      [
+        "암베르 요새",
+        "나하르가르 요새"
+      ],
+      [
+        "잔타르 만타르",
+        "앨버트 홀 박물관",
+        "자이푸르 시장"
+      ]
+    ]
   }
 ]
